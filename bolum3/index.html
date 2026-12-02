@@ -421,15 +421,6 @@
   .rk-yan.genis > div:last-child { order: -1; }
   .serit { font-size: 15px; }
   #ud-tab td.c-A { color: #c06f00; font-weight: 700; }
-  #ua-tab td.c-A { color: #c06f00; font-weight: 700; }
-  #ua-tab tr.sec td { background: #E6F7F0; font-weight: 700; }
-  #ua-tab tr[data-t] { cursor: pointer; }
-  body.sunum #ua-kap { max-height: 300px !important; }
-  .formula.ua-canli { background: #FFF8E6; border-color: #EF9F27; margin-top: -.45rem; }
-  .ua-canli .ua-et { display: inline-block; margin-right: 1.2em; font-size: .82em; font-weight: 600; color: #c06f00; }
-  .ua-canli .ua-i { color: #c06f00; }
-  .ua-ok { border: 1.5px solid #EF9F27; background: #fff; color: #c06f00; border-radius: 5px; padding: 0 .5em; margin: 0 .3em; cursor: pointer; font: inherit; line-height: 1.5; }
-  .ua-ok:hover { background: #EF9F27; color: #fff; } .ua-ok:disabled { opacity: .35; cursor: default; }
   #ud-tab tr:hover td { background: #F3FBF8; }
   #ud-tab td.secili { background: #E6F7F0 !important; box-shadow: inset 0 0 0 2px #1D9E75; }
   .ud-yan .holt-f { font-size: 18px; line-height: 1.7; }
@@ -525,6 +516,105 @@
   .nv-liste > span.aktif { background: #FFF2D6; outline: 2px solid #EF9F27; } body.sunum .nv-liste { font-size: 30px; } body.sunum .nv-liste > span:not(.aktif) { display: none; } body.sunum .nv-liste > span.aktif { background: none; outline: none; } body.sunum .nv-liste b { font-size: 16px; }
   #bo-tab td.bo-sin { background: #F3F7FB; color: #6f86a8; } #bo-tab td.bo-sin small { display: block; font-size: 11px; color: #6f86a8; }
   @media(max-width:700px) { .ch-pano { grid-template-columns: repeat(2, 1fr); } .ch-pano .rs-hucre:last-child { grid-column: span 2; } }
+  /* ---------- AKIŞ: bölüm içi slayt slayt anlatım (hoca isteği 2026-11-25) ---------- */
+  .akis { border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; outline: none; }
+  .akis:focus-visible { box-shadow: 0 0 0 2px #cfe3ea; }
+  .akis-bar { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; padding: .5em .8em; background: #F3F7FB; border-bottom: 1px solid #CBD5E1; border-radius: 10px 10px 0 0; font-size: 13px; }
+  .akis-bar .sayac { font-weight: 700; color: #fff; background: var(--teal); border-radius: 1em; padding: .1em .7em; white-space: nowrap; }
+  .akis-bar .ad { flex: 1; min-width: 9em; font-weight: 700; color: var(--navy); }
+  .akis-bar button { font: inherit; cursor: pointer; border: 1px solid #CBD5E1; background: #fff; color: var(--navy); border-radius: 6px; padding: .3em .8em; }
+  .akis-bar button:hover:not(:disabled) { border-color: var(--teal); }
+  .akis-bar button:disabled { opacity: .4; cursor: default; }
+  .akis-bar button.a-ileri { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+  .akis-noktalar { display: inline-flex; gap: .35em; align-items: center; }
+  .akis-noktalar i { width: .65em; height: .65em; border-radius: 50%; background: #CBD5E1; cursor: pointer; }
+  .akis-noktalar i.gecti { background: #8fc1c9; } .akis-noktalar i.acik { background: var(--teal); transform: scale(1.3); }
+  .akis-sahne { padding: 1.1rem 1.3rem 1.3rem; font-size: 15px; line-height: 1.65; }
+  .akis-slayt { display: none; }
+  .akis-slayt.acik, .akis.olcum .akis-slayt, .akis.hepsi .akis-slayt { display: block; }
+  .akis.acilis .akis-slayt.acik { animation: akisGel .35s ease; }
+  @keyframes akisGel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .akis-slayt > h4 { font-size: 1.2em; color: var(--navy); margin: 0 0 .6em; padding-bottom: .3em; border-bottom: 2px solid var(--teal); }
+  .akis .asama { opacity: 0; visibility: hidden; transform: translateY(.5em); transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+  .akis .asama.gorunur, .akis.hepsi .asama, .akis.olcum .asama { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease; }
+  .akis-slayt p { margin: 0 0 .5em; } .akis-slayt .asama { margin-bottom: .6em; }
+  .akis .eq { font-size: 1.08em; } .akis .formula { font-size: 1.12em; margin: .4em 0; }
+  .akis .card, .akis .info-box, .akis .warn-box { font-size: .95em; margin-top: 0; }
+  .akis .card h4 { font-size: 1em; }
+  .akis-not { color: var(--gray); font-size: .9em; text-align: center; }
+  .akis-iki { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+  .akis .gider { background: #FFE9C7; border-radius: .25em; padding: .05em .25em; }
+  .akis-tablo { border-collapse: collapse; width: 100%; margin: .2em 0 .8em; font-size: .98em; }
+  .akis-tablo th { background: var(--navy); color: #fff; font-weight: 700; padding: .35em .7em; text-align: left; }
+  .akis-tablo td { padding: .4em .7em; text-align: left; border-bottom: 1px solid var(--border); font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+  .akis .eq .lbl { font-size: .62em; }
+  .akis-sutun th, .akis-sutun td { text-align: center; }
+  .akis-sutun td:first-child { width: auto; white-space: nowrap; text-align: left; }
+  .akis .gd { background: #FFE9C7; }
+  .akis-sutun tr.fark td { border-top: 2px solid var(--navy); font-weight: 700; }
+  .akis-tablo td:first-child { font-weight: 700; color: var(--teal); width: 3em; }
+  .akis-tablo tr.asama { margin: 0; }
+  .akis.hepsi .akis-slayt + .akis-slayt { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px dashed #CBD5E1; }
+  .section.akisli .section-header { cursor: zoom-in; }
+  .akis .note { font-size: .82em; } .akis .widget > p { margin: 0 0 .4em; }
+  .akis-liste { margin: .1em 0 .2em 1.5em; padding: 0; } .akis-liste li { margin: .15em 0; }
+  .akis .card .eq { margin: .3em 0; background: #fff; }
+  .akis-kars { border-collapse: collapse; width: 100%; margin: .2em 0 .8em; font-size: .9em; }
+  .akis-kars th { background: var(--navy); color: #fff; font-weight: 700; padding: .35em .7em; text-align: left; }
+  .akis-kars td { padding: .4em .7em; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .akis-kars td:first-child { font-weight: 700; color: var(--navy); }
+  .akis-kars .iyi { color: #1D9E75; font-weight: 700; } .akis-kars .kotu { color: #E24B4A; font-weight: 700; }
+  .akis.tam .grid2 { gap: .6em; } .akis.tam .card h4 { margin: 0 0 .2em; }
+  /* slayt ekranı: pencereyi kaplar, yazı slayt ekrana sığacak kadar büyütülür (betik) */
+  .akis.tam { position: fixed; inset: 0; z-index: 600; background: var(--navy); border: 0; border-radius: 0; display: flex; flex-direction: column; }
+  .akis.tam .akis-bar { background: var(--navy); border-bottom: 2px solid var(--teal); border-radius: 0; font-size: clamp(13px, 1.25vw, 22px); padding: .45em 1.2em; }
+  .akis.tam .akis-bar .ad { color: #fff; font-size: 1.15em; }
+  .akis.tam .akis-bar button { background: rgba(255,255,255,.12); border-color: transparent; color: #fff; }
+  .akis.tam .akis-bar button.a-ileri { background: var(--teal); }
+  .akis.tam .akis-bar .a-hepsi { display: none; }
+  .akis.tam .akis-sahne { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 1.5vh 1vw; font-size: clamp(18px, min(2.2vw, 3.5vh), 52px); cursor: pointer; }
+  .akis.tam .akis-slayt.acik { background: #fff; border-radius: .4em; padding: .7em 1.3em .8em; width: 95vw; cursor: pointer; margin: auto; }  /* sığarsa ortalanır, sığmazsa üstten başlar ve kayar */
+  .akis.tam .chart-wrap { height: 11em; }
+  .akis.tam .controls label, .akis.tam .controls { font-size: .8em; }
+  .akis.tam .stat-card .label { font-size: .5em; } .akis.tam .stat-card .value { font-size: .95em; }
+  .akis.tam .widget, .akis.tam .widget * { cursor: auto; } .akis.tam .widget input { cursor: pointer; }
+  @media (max-width: 640px) { .akis-iki { grid-template-columns: 1fr; } .akis-sahne { padding: .8rem .7rem 1rem; } .akis-bar .ad { flex-basis: 100%; order: -1; } }
+  @media print { .akis-bar { display: none; } .akis .akis-slayt { display: block !important; margin-bottom: 1rem; } .akis .asama { opacity: 1 !important; visibility: visible !important; transform: none !important; } }
+  /* slayt ekranında etkileşimli kutular: yazı, tablo ve grafik slaytın yazı boyutuyla birlikte büyür (odak modundaki ölçülerin karşılığı, 2026-11-26) */
+  #main .akis.tam .widget { line-height: 1.5; margin: 0; }
+  #main .akis.tam .widget > .ipucu { display: none; }
+  #main .akis.tam .widget .eq { font-size: 1.1em; } #main .akis.tam .widget .out { font-size: .8em; }
+  #main .akis.tam .widget .rs-yaz, #main .akis.tam .widget .rs-icerik h5, #main .akis.tam .widget .a-hesap { font-size: 1.05em; }
+  #main .akis.tam .widget .rs-hucre span { font-size: .85em; } #main .akis.tam .widget .rs-hucre b { font-size: 1.5em; } #main .akis.tam .widget .rs-hucre i { font-size: .7em; }
+  #main .akis.tam .widget .rs-adimlar button { font-size: .8em; }
+  #main .akis.tam .widget .rs-f { font-size: 1.4em; } #main .akis.tam .widget .karar { font-size: 1.05em; } #main .akis.tam .widget .rs-sd-kutu { font-size: 1.05em; }
+  #main .akis.tam .widget .card, #main .akis.tam .widget .warn-box, #main .akis.tam .widget .info-box, #main .akis.tam .widget p, #main .akis.tam .widget table.ornek { font-size: 1em; }
+  #main .akis.tam .widget table { font-size: .8em; } #main .akis.tam .widget table small { font-size: .78em; }
+  #main .akis.tam .widget td input, #main .akis.tam .kd-giris input { font-size: 1em; width: 5em; padding: 0 .3em; height: 1.45em; }
+  #main .akis.tam .widget .chart-wrap-sm { height: 9em; } #main .akis.tam .widget .rs-grafik { height: 8.5em; }
+  #main .akis.tam .widget button, #main .akis.tam .widget select { font-size: .85em; }
+  #main .akis.tam .widget .tscroll { max-height: none; } #main .akis.tam .widget .rs-gez { display: none; }
+  #main .akis.tam .widget .note, #main .akis.tam .widget .not-k { font-size: .75em; }
+  #main .akis.tam details.cevap summary, #main .akis.tam details.cevap div { font-size: 1em; }
+  #main .akis.tam .h-kutu.yan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 1.2em; }
+  #main .akis.tam .h-kutu.yan > * { grid-column: 1 / -1; }
+  #main .akis.tam .h-kutu.yan > .rs-icerik { grid-column: 1; }
+  #main .akis.tam .h-kutu.yan > .rs-grafik { grid-column: 2; height: 13em; align-self: center; overflow: hidden; min-width: 0; }
+  .akis.tam .a-sekiller { max-width: 40em; } .akis.tam .a-sekil svg { max-width: 17em; } .akis.tam .a-sekil figcaption { font-size: 1em; }
+  .akis .a-sekiller { margin-bottom: 0; } .akis .frac { font-size: .9em; }
+  .akis-slayt > p.s13-giris, .akis-slayt > p { margin-bottom: .6em; }
+  .akis .kd-soru { margin: 0; }
+  /* slayt ekranında sığması için: kalabalık kutularda ikincil öğeler gizlenir, tablolar sıkışır */
+  #main .akis.tam .c-iki, #main .akis.tam #c-not { display: none; }
+  #main .akis.tam #a-tablo td small, #main .akis.tam #l-tablo td small { display: none; }
+  #main .akis.tam #a-tablo td, #main .akis.tam #a-tablo th, #main .akis.tam #l-tablo td, #main .akis.tam #l-tablo th, #main .akis.tam .c-tab td, #main .akis.tam .c-tab th { padding: .05em .5em; line-height: 1.3; }
+  #main .akis.tam .widget .controls { margin: .2em 0 .4em; } #main .akis.tam .widget .info-box, #main .akis.tam .widget .warn-box { margin: .3em 0; padding: .4em .8em; }
+  .akis:not(.tam) .rk-yan { grid-template-columns: minmax(0, 1fr); } .akis:not(.tam) .rk-yan > div:last-child { order: -1; }
+  .akis .widget { margin: .2em 0; } .akis .rs-kutu { margin: 0; } .akis-slayt > .asama.widget > .chart-wrap, .akis-slayt > .asama.widget > .chart-wrap-sm { margin-top: .4em; }
+  abbr.kisalt { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; position: relative; outline: none; }
+  #kisalt-ipucu { position: fixed; left: 0; top: 0; display: none; background: var(--navy); color: #fff; font: 400 13px/1.35 system-ui, sans-serif; letter-spacing: 0; text-transform: none; padding: .4em .65em; border-radius: 6px; width: max-content; max-width: 260px; white-space: normal; text-align: left; z-index: 900; box-shadow: 0 2px 8px rgba(0,0,0,.25); pointer-events: none; }
+  #kisalt-ipucu.acik { display: block; }
+
 </style>
 </head>
 <body>
@@ -543,7 +633,7 @@
   <a href="#s7">7. Çift Hareketli Ortalama</a>
   <a href="#s8">8. Tek mi, Çift mi?</a>
   <div class="section-label">4. Üstel Düzeltme</div>
-  <a href="#s9">9. Üstel Ağırlıklar</a>
+  <a href="#s9">9. Üstel Düzeltme</a>
   <a href="#s10">10. α'yı Seçmek</a>
   <a href="#s11">11. Holt Adım Adım</a>
   <a href="#s12">12. Holt Laboratuvarı</a>
@@ -579,6 +669,7 @@
   <div class="indir">
     <a href="zaman_serisi_bolum3.pdf" download>⤓ Sunum (PDF)</a>
     <a href="zaman_serisi_bolum3_veri.xlsx" download>⤓ Ders verisi (Excel)</a>
+    <a href="zaman_serisi_eviews.zip" download title="EViews 10 ve 13 ile sınanmış programlar; klasörü yolunda ı harfi geçmeyen bir yere açın">⤓ EViews programları (ZIP)</a>
     <a href="../bolum2/">← 2. Bölüm</a>
     <a href="../">Ders ana sayfası</a>
   </div>
@@ -589,27 +680,71 @@
 <section class="section" id="s1">
   <div class="section-header"><span class="num">1</span>Hangi Teknik?</div>
   <div class="section-body">
-    <p>Teknik seçimi veriden önce sorudan başlar. Aynı seri için farklı amaçlar farklı yöntemleri haklı çıkarır.</p>
-    <div class="grid2">
-      <div class="card"><h4>Sorulacak sorular</h4>Öngörü neden gerekli, kim kullanacak? Verinin özellikleri neler (eğilim, mevsimsellik)? Ne kadar ileriye öngörü yapılacak? En az kaç gözlem gerekli? Ne kadar doğruluk isteniyor, maliyeti ne?</div>
-      <div class="card"><h4>Seçimin adımları</h4>Öngörü probleminin doğası tanımlanır, verinin yapısı açıklanır, tekniklerin kapasite ve sınırları belirlenir, seçim için ölçütler (bu bölümde MSE ve MAD) önceden konur.</div>
+    <div class="akis" id="akis-s1">
+      <div class="akis-slayt"><h4>Öngörü tekniğinin seçimi: sorular</h4>
+        <p class="asama">Bir öngörü tekniği seçmeden önce şu sorular cevaplanır:</p>
+        <ul class="akis-liste">
+          <li class="asama">Öngörü neden gereklidir?</li>
+          <li class="asama">Öngörüyü kim kullanacak?</li>
+          <li class="asama">Eldeki verilerin özellikleri nedir?</li>
+          <li class="asama">Öngörülecek dönem nedir?</li>
+          <li class="asama">Öngörü için en az ne kadar veri gereklidir?</li>
+          <li class="asama">Ne kadar doğruluk arzulanmaktadır?</li>
+          <li class="asama">Öngörü maliyeti ne kadardır?</li>
+        </ul>
+      </div>
+      <div class="akis-slayt"><h4>Öngörü tekniğinin seçimi: adımlar</h4>
+        <ol class="akis-liste">
+          <li class="asama">Öngörü probleminin doğası tanımlanmalıdır.</li>
+          <li class="asama">Araştırmada kullanılacak verilerin yapısı açıklanmalıdır.</li>
+          <li class="asama">Kullanılacak öngörü tekniklerinin kapasite ve sınırları tanımlanmalıdır.</li>
+          <li class="asama">Seçilen kararın uygulanabilmesi için bazı ön ölçütler geliştirilmelidir.</li>
+        </ol>
+        <div class="asama info-box">Bu bölümde ölçüt, öngörü hatalarıdır: yöntemler MSE ve MAD ile karşılaştırılır.</div>
+      </div>
+      <div class="akis-slayt"><h4>Hatırlatma: öngörü hatası ölçüleri</h4>
+        <p class="asama">Öngörü hatası, gerçekleşen değer ile öngörü arasındaki farktır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub></mrow></math></div>
+        <p class="asama">Hatalar iki ölçüyle özetlenir: hata karelerinin ortalaması (MSE) ve mutlak hataların ortalaması (MAD).</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mtext>MSE</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><msubsup><mi>e</mi><mi>t</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2em" /><mtext>MAD</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><mo stretchy="false">|</mo><msub><mi>e</mi><mi>t</mi></msub><mo stretchy="false">|</mo></mrow></math></div>
+        <p class="asama">Hangi yöntemin hatası daha küçükse o yöntem daha iyi öngörü yapmıştır.</p>
+      </div>
     </div>
-    <div class="info-box">Bu bölümdeki yöntemlerin ortak yanı <strong>ucuz ve hızlı</strong> olmalarıdır: yüzlerce kalem için tek tek model kurulamadığında kullanılırlar. Her yöntem, bir önceki bölümde gördüğümüz <strong>örneklem dışı sınama</strong> ile değerlendirilir: son gözlemler ayrılır, öngörü onlarla karşılaştırılır.</div>
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>,</mo><mspace width="2em" /><mtext>MSE</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><msubsup><mi>e</mi><mi>t</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2em" /><mtext>MAD</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><mo stretchy="false">|</mo><msub><mi>e</mi><mi>t</mi></msub><mo stretchy="false">|</mo></mrow></math></div>
   </div>
 </section>
 
 <section class="section" id="s2">
   <div class="section-header"><span class="num">2</span>Durağan Veriler ve Ders Verileri</div>
   <div class="section-body">
-    <div class="grid2">
-      <div class="card"><h4>Durağan tekniklerin kullanıldığı durumlar</h4>Seriyi üreten süreç kararlıysa; veri azsa ya da basit model yeterliyse; nüfus ve enflasyon düzeltmesiyle ya da dönüşümle (fark, logaritma) kararlılık sağlanıyorsa; seri başka bir yöntemin öngörü hatalarıysa.</div>
-      <div class="card"><h4>Bu bölümün teknikleri</h4>Basit (naive) yöntemler, basit ortalama, hareketli ortalama, çift hareketli ortalama, üstel düzeltme ve Holt yöntemi. ARMA modelleri Box-Jenkins bölümünde gelecek.</div>
+    <div class="akis" id="akis-s2">
+      <div class="akis-slayt"><h4>Durağan veriler için öngörü teknikleri</h4>
+        <ul class="akis-liste">
+          <li class="asama">Basit (naive) yöntemler</li>
+          <li class="asama">Basit ortalamalar yöntemi</li>
+          <li class="asama">Hareketli ortalamalar</li>
+          <li class="asama">Basit üstel düzeltme</li>
+          <li class="asama">Otoregresif hareketli ortalama (ARMA) modelleri</li>
+        </ul>
+        <div class="asama note">Bu bölümde ilk dördü işlenir; ARMA modelleri Box-Jenkins bölümünde gelecektir.</div>
+      </div>
+      <div class="akis-slayt"><h4>Durağan tekniklerin kullanıldığı durumlar</h4>
+        <ul class="akis-liste">
+          <li class="asama">Zaman serisini üreten süreç kararlı ise, yani serinin oluştuğu ortam nispeten değişmiyorsa,</li>
+          <li class="asama">Mevcut veriler yetersizse ya da tanımlama veya uygulama kolaylığı için basit bir model kullanılacaksa,</li>
+          <li class="asama">Nüfus artışı ya da enflasyon gibi etmenler dikkate alınarak yapılan düzeltmelerle seri kararlı hale geliyorsa,</li>
+          <li class="asama">Seri, dönüşüm işlemleriyle (fark alma, logaritma) kararlı hale geliyorsa,</li>
+          <li class="asama">Seri, bir öngörü tekniğinden elde edilen öngörü hatalarının dizisiyse.</li>
+        </ul>
+      </div>
+      <div class="akis-slayt"><h4>Bu bölümün ders verileri</h4>
+        <p class="asama">Bölümde üç veri seti kullanılır. Seriyi seçin; Excel dosyası sayfanın başından indirilebilir.</p>
+        <div class="widget">
+          <div class="controls" id="veri-btn"><button data-i="0" class="active">Testere satışları (çeyreklik)</button><button data-i="1">Yakıt alımı (haftalık)</button><button data-i="2">Kira (haftalık)</button></div>
+          <div class="chart-wrap-sm kwn"><canvas id="c-veri"></canvas></div>
+          <div class="note" id="veri-not"></div>
+        </div>
+      </div>
     </div>
-    <p>Üç ders verisi kullanılır. Seriyi seçin; Excel dosyası sayfanın başından indirilebilir.</p>
-    <div class="controls" id="veri-btn"><button data-i="0" class="active">Testere satışları (çeyreklik)</button><button data-i="1">Yakıt alımı (haftalık)</button><button data-i="2">Kira (haftalık)</button></div>
-    <div class="chart-wrap-sm kwn"><canvas id="c-veri"></canvas></div>
-    <div class="note" id="veri-not"></div>
   </div>
 </section>
 
@@ -618,46 +753,107 @@
 <section class="section" id="s3">
   <div class="section-header"><span class="num">3</span>Naive Öngörü</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub></mrow></math></div>
-    <p>En basit öngörü: serinin son değeri geleceğin en iyi öngörüsüdür. Rassal yürüyüşte (Y<sub>t</sub> = Y<sub>t−1</sub> + u<sub>t</sub>) gerçekten en iyi öngörü budur; bütün yöntemler için kıyas noktasıdır.</p>
-    <div class="info-box">Testere verisinde 2002-2007 (24 çeyrek) öngörü için, 2008 (4 çeyrek) sınama için ayrılır. <span class="eq">Ŷ<sub>25</sub> = Y<sub>24</sub> = 650</span>, <span class="eq">e<sub>25</sub> = 850 − 650 = 200</span>; <span class="eq">Ŷ<sub>26</sub> = Y<sub>25</sub> = 850</span>, <span class="eq">e<sub>26</sub> = 600 − 850 = −250</span>.</div>
-    <div class="chart-wrap kwn"><canvas id="c-naive"></canvas></div>
-    <div class="warn-box">Naive öngörü seriyi <strong>bir dönem geriden</strong> izler: tepe noktalarında büyük hata verir ve rassal dalgalanmanın tamamı öngörüye geçer. Seride eğilim ve mevsimsellik varsa hata sistematikleşir.</div>
+    <div class="akis" id="akis-s3">
+      <div class="akis-slayt"><h4>Basit (naive) yöntem</h4>
+        <p class="asama">Yetersiz sayıda gözlem olduğunda öngörü için kullanılan bir yöntemdir.</p>
+        <p class="asama">Dayandığı varsayım şudur: serinin son dönemde aldığı değer, geleceğin en iyi öngörüsüdür.</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub></mrow></math></div>
+        <p class="asama">Bütün yöntemler için bir kıyas noktasıdır: daha karmaşık bir yöntem, en azından naive öngörüden daha iyi olmalıdır.</p>
+      </div>
+      <div class="akis-slayt"><h4>Naive yöntemin zayıf yanı</h4>
+        <p class="asama">Diğer gözlemler göz ardı edildiği için öngörü hızla yapılır ve hızla değişir.</p>
+        <p class="asama">Ancak bu bazı sorunları da beraberinde getirir:</p>
+        <div class="asama warn-box">Tesadüfi dalgalanmaların etkisi öngörüye bir bütün olarak yansır.</div>
+      </div>
+      <div class="akis-slayt"><h4>Örnek: testere satışları</h4>
+        <p class="asama">Yelki El Aletleri şirketinin 2002-2008 yıllarına ait çeyreklik testere (adet) satışları kullanılır: 28 çeyrek.</p>
+        <p class="asama">2002-2007 dönemi öngörü için kullanılır (24 gözlem). 2008 yılının dört çeyreği ise öngörünün doğruluğunu denetlemek için ayrılır.</p>
+        <div class="asama note">Sayısal örnek: Hanke ve Wichern, <i>Business Forecasting</i> kitabındaki testere verisi (Acme Tool Company); yıllar iki ileri kaydırılmıştır.</div>
+      </div>
+      <div class="akis-slayt"><h4>Naive öngörü: 2008 yılının ilk iki çeyreği</h4>
+        <p class="asama">2008-1 için öngörü, bir önceki çeyreğin (2007-4) değeridir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>24</mn></mrow></msub><mo>=</mo><mn>650</mn></mrow></math></div>
+        <p class="asama">Gerçekleşen değer 850 olduğuna göre öngörü hatası:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>25</mn></mrow></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>650</mn><mo>=</mo><mn>200</mn></mrow></math></div>
+        <p class="asama">2008-2 için öngörü, artık bilinen 2008-1 değeridir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>26</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mrow><mn>26</mn></mrow></msub><mo>=</mo><mn>600</mn><mo>−</mo><mn>850</mn><mo>=</mo><mo>−</mo><mn>250</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Naive öngörü grafikte</h4>
+        <div class="widget"><div class="chart-wrap kwn"><canvas id="c-naive"></canvas></div></div>
+        <p class="asama">Veriler eğilime sahiptir ve mevsimsel hareket göstermektedir.</p>
+        <div class="asama warn-box">Naive öngörü seriyi bir dönem geriden izler; tepe noktalarında büyük hata verir. Bu durumda yapılacak iş, öngörü modelinde düzeltmeye gitmektir.</div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="s4">
   <div class="section-header"><span class="num">4</span>Düzeltilmiş Naive Modeller</div>
   <div class="section-body">
-    <div class="formula nv-liste" id="nv-liste">
+    <div class="akis" id="akis-s4">
+      <div class="akis-slayt"><h4>1. Eğilim düzeltmesi</h4>
+        <p class="asama">Veriler zamana göre artma eğilimindedir. Bu nedenle eğilim taşıyan serinin durağan olmadığını söyleyebiliriz.</p>
+        <p class="asama">Öngörü için en yakın değeri kullandığımızda cari değerlerden çok farklı değerler elde ederiz.</p>
+        <p class="asama">Eğilimi dikkate alarak modeli yeniden düzenleyelim: son dönemdeki değişim, bir sonraki döneme de eklenir.</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
+        <p class="asama">Bu eşitlik çeyrekler arasında oluşan değişim miktarını dikkate almaktadır.</p>
+      </div>
+      <div class="akis-slayt"><h4>Eğilim düzeltmesi: 2008-1 öngörüsü</h4>
+        <p class="asama">t = 24 için formülde Y<sub>24</sub> = 650 ve Y<sub>23</sub> = 400 yerine konur:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>24</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mn>24</mn></mrow></msub><mo>−</mo><msub><mi>Y</mi><mrow><mn>23</mn></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mn>650</mn><mo>+</mo><mo stretchy="false">(</mo><mn>650</mn><mo>−</mo><mn>400</mn><mo stretchy="false">)</mo><mo>=</mo><mn>900</mn></mrow></math></div>
+        <p class="asama">Öngörü hatası:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>900</mn><mo>=</mo><mo>−</mo><mn>50</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>2. Oran düzeltmesi</h4>
+        <p class="asama">Bazen mutlak değişim miktarı yerine değişim oranı daha iyi öngörü verebilir.</p>
+        <p class="asama">Son dönemdeki büyüme oranı (Y<sub>t</sub> / Y<sub>t−1</sub>) bir sonraki dönemde de aynı kalır kabul edilir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mspace width="0.167em" /><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub></mrow><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow></math></div>
+        <p class="asama">2008-1 öngörüsü ve hatası:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>650</mn><mo>×</mo><mfrac><mrow><mn>650</mn></mrow><mrow><mn>400</mn></mrow></mfrac><mo>=</mo><mn>1056,25</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>1056,25</mn><mo>=</mo><mo>−</mo><mn>206,25</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>3. Mevsimsel düzeltme</h4>
+        <p class="asama">Verilerde mevsimsel dalgalanma vardır: ilk ve dördüncü çeyrekler diğerlerine göre daha büyüktür.</p>
+        <p class="asama">Mevsimsel dalgalanmanın kuvvetli olduğu durumda öngörüsü yapılacak çeyrek için bir yıl önceki aynı çeyrek kullanılır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub></mrow></math></div>
+        <p class="asama">2008-1 için bir yıl önceki aynı çeyrek 2007-1'dir (Y<sub>21</sub>):</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>21</mn></mrow></msub><mo>=</mo><mn>750</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>750</mn><mo>=</mo><mn>100</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>4. Mevsimsel ve eğilim düzeltmesi</h4>
+        <p class="asama">Mevsimsel modelin zayıf noktası eğilimi göz ardı etmesidir. Bunu dikkate almak için son dört çeyrekteki değişimlerin ortalaması eklenir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>4</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></div>
+        <p class="asama">Burada Y<sub>t−3</sub> mevsimsel dalgalanmayı, kesirli terim ise son dört çeyrekteki ortalama değişimi gösterir.</p>
+      </div>
+      <div class="akis-slayt"><h4>Mevsimsel ve eğilim düzeltmesi: 2008-1 öngörüsü</h4>
+        <p class="asama">Son dört çeyrekteki değişimler (Y<sub>20</sub> = 600, Y<sub>21</sub> = 750, Y<sub>22</sub> = 500, Y<sub>23</sub> = 400, Y<sub>24</sub> = 650):</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>650</mn><mo>−</mo><mn>400</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>400</mn><mo>−</mo><mn>500</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>500</mn><mo>−</mo><mn>750</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>750</mn><mo>−</mo><mn>600</mn><mo stretchy="false">)</mo><mo>=</mo><mn>250</mn><mo>−</mo><mn>100</mn><mo>−</mo><mn>250</mn><mo>+</mo><mn>150</mn><mo>=</mo><mn>50</mn></mrow></math></div>
+        <p class="asama">Ortalama değişim 50 / 4 = 12,5'tir. Öngörü ve hata:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mn>21</mn></mrow></msub><mo>+</mo><mn>12,5</mn><mo>=</mo><mn>750</mn><mo>+</mo><mn>12,5</mn><mo>=</mo><mn>762,5</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>762,5</mn><mo>=</mo><mn>87,5</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Beş modeli karşılaştırın</h4>
+        <p class="asama">Tek soru: <strong>2008-1'de kaç testere satılır?</strong> Modeli seçin; kullandığı çeyrekler tabloda yanar. Önce kâğıtta hesaplayın, sonra <b>Hesabı göster</b> ile karşılaştırın.</p>
+        <div class="widget">
+          <div class="formula nv-liste" id="nv-liste">
       <span data-i="0"><b>1. Naive</b> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub></mrow></math></span>
       <span data-i="1"><b>2. Eğilim</b> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>
       <span data-i="2"><b>3. Oran</b> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub></mrow><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow></math></span>
       <span data-i="3"><b>4. Mevsimsel</b> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub></mrow></math></span>
       <span data-i="4"><b>5. Mevsimsel + eğilim</b> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo>…</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>4</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></span>
     </div>
-    <p>Tek soru: <strong>2008-1'de kaç testere satılır?</strong><span class="sg"> Her model bu soruya geçmişten farklı bir değer alarak cevap verir. Modeli seçin; kullandığı çeyrekler tabloda yanar.</span></p>
-    <div class="nv-kilavuz sg"><b>Nasıl çalışmalı?</b>
-      <ol>
-        <li>Bir model seçin; formülü en üstteki listede turuncu çerçeveyle işaretlenir.</li>
-        <li>Tabloda renkli yanan değerleri formülde yerine koyup Ŷ<sub>25</sub>'i kâğıtta kendiniz hesaplayın.</li>
-        <li><b>Hesabı göster</b> ile sonucunuzu karşılaştırın, sonra sıradaki modele geçin.</li>
-        <li>Beş modeli bitirince özet tabloya bakın: hangi model 2008-1'de gerçekleşen 850'ye en yakın, neden?</li>
-      </ol>
-    </div>
-    <div class="controls model-btn" id="nv-btn">
+          <div class="controls model-btn" id="nv-btn">
       <button data-i="0" class="active">1. Naive</button><button data-i="1">2. Eğilim</button><button data-i="2">3. Oran</button><button data-i="3">4. Mevsimsel</button><button data-i="4">5. Mevsimsel + eğilim</button>
     </div>
-    <div class="nv-fikir" id="nv-fikir"></div>
-    <div class="ipucu">Öngörünün ya da hatanın üzerine gelin: onu oluşturan değerler sarı ile seçili görünür.</div>
-    <div class="rk-yan nv-yan">
+          <div class="nv-fikir" id="nv-fikir"></div>
+          <div class="rk-yan nv-yan">
       <div class="tscroll" style="max-height:470px" id="nv-kap"><table class="lagtab nv-son" id="nv-tab"></table></div>
       <div>
         <div class="rs-yaz nv-hesap" id="nv-hesap"></div>
         <div class="tscroll" style="max-height:none;margin-top:.6rem"><table class="lagtab nv-ozet" id="nv-ozet"></table></div>
       </div>
     </div>
-    <div class="info-box sg nv-cvp" id="nv-yorum"></div>
+          <div class="info-box sg nv-cvp" id="nv-yorum"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -666,8 +862,33 @@
 <section class="section" id="s5">
   <div class="section-header"><span class="num">5</span>Basit Ortalama Adım Adım</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>t</mi></mrow></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>t</mi></mrow></munderover><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mi>t</mi></msub></mrow><mrow><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="2em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
-    <div class="rs-kutu" id="bo-kutu" data-adimli>
+    <div class="akis" id="akis-s5">
+      <div class="akis-slayt"><h4>Ortalamalara dayanan öngörü yöntemleri</h4>
+        <p class="asama">Karar vericiler sayıları yüzleri, hatta binleri bulan kalemler için öngörüde bulunmak zorundadır.</p>
+        <p class="asama">Bu durumda oldukça hızlı, maliyeti düşük ve nispeten basit öngörü araçlarına ihtiyaç vardır.</p>
+        <p class="asama">Bu sorunun üstesinden gelmek için ortalama ya da düzeltme tekniklerine dayanan yöntemler kullanılır.</p>
+      </div>
+      <div class="akis-slayt"><h4>Basit ortalama</h4>
+        <p class="asama">Zaman serisi verileri çeşitli şekillerde düzgünleştirilebilir. Amaç, gelecek dönemleri öngörecek modeli geliştirmek için geçmiş verileri kullanmaktır.</p>
+        <p class="asama">Basit ortalama, gelecek dönemi öngörmek için bütün geçmiş verilerin ortalamasını kullanır. t + 1 dönemi için:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>Y</mi><mi>t</mi></msub></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>t</mi></mrow></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>t</mi></mrow></munderover><msub><mi>Y</mi><mi>i</mi></msub></mrow></math></div>
+        <p class="asama">Bütün geçmiş gözlemlere eşit ağırlık verilir.</p>
+      </div>
+      <div class="akis-slayt"><h4>Yeni gözlem gelince ortalamayı güncellemek</h4>
+        <p class="asama">Basit ortalama, seriyi üreten güç kararlı olduğunda uygun bir tekniktir.</p>
+        <p class="asama">Yeni bir gözlem (Y<sub>t+1</sub>) geldiğinde bütün toplamı yeniden almak gerekmez. Önce eski toplamı eski ortalamadan buluruz:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><mi>t</mi><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math></div>
+        <p class="asama">Bu toplama yeni gözlemi ekleyip t + 1'e böleriz:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
+        <p class="asama">Yani eski ortalama ve yeni gözlem yeterlidir.</p>
+      </div>
+      <div class="akis-slayt"><h4>Örnek: yakıt alımı</h4>
+        <p class="asama">Bir nakliye şirketinin filosundaki araçlar için 30 hafta boyunca satın aldığı yakıt miktarı kullanılır.</p>
+        <p class="asama">Grafik incelendiğinde serinin kararlı olduğu görülür: belirgin bir eğilim yoktur. Bu nedenle basit ortalama uygulanabilir.</p>
+        <p class="asama">İlk 28 haftalık veri öngörü için kullanılır; 29 ve 30. haftalar öngörünün gücünü sınamak için ayrılır.</p>
+      </div>
+      <div class="akis-slayt"><h4>Basit ortalama adım adım</h4>
+        <div class="widget"><div class="rs-kutu" id="bo-kutu" data-adimli>
       <p class="sg">Bütün geçmiş gözlemlere eşit ağırlık verilir. Seri sabit bir düzey etrafında dalgalanıyorsa uygundur. Yakıt verisi, 30 hafta.</p>
       <div class="rs-pano ch-pano">
         <div class="rs-hucre c-mavi" id="bo-p-s"><span>S<sub>28</sub></span><b>?</b><i>2. adım</i></div>
@@ -683,17 +904,49 @@
         <div><div class="rs-icerik" id="bo-icerik"></div></div>
       </div>
       <div class="rs-gez"><button id="bo-geri">‹ Önceki adım</button><button id="bo-ileri">Sonraki adım ›</button></div>
+    </div></div>
+      </div>
+      <div class="akis-slayt"><h4>Basit ortalama grafikte</h4>
+        <div class="widget"><div class="chart-wrap-sm kwn"><canvas id="c-bo"></canvas></div></div>
+        <div class="asama warn-box">Basit ortalama düz bir çizgi öngörür: 31. hafta için de 282. Seride eğilim varsa sürekli geride kalır.</div>
+      </div>
     </div>
-    <div class="chart-wrap-sm kwn"><canvas id="c-bo"></canvas></div>
-    <div class="warn-box">Basit ortalama düz bir çizgi öngörür: 31. hafta için de 282. Seride eğilim varsa sürekli geride kalır.</div>
   </div>
 </section>
 
 <section class="section" id="s6">
   <div class="section-header"><span class="num">6</span>Hareketli Ortalama Adım Adım</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo>,</mo><mspace width="2em" /><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><msub><mi>M</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msub></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math></div>
-    <div class="rs-kutu" id="ho-kutu" data-adimli>
+    <div class="akis" id="akis-s6">
+      <div class="akis-slayt"><h4>Hareketli ortalama</h4>
+        <p class="asama">k. dereceden hareketli ortalama, son k ardışık değerin ortalamasıdır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math></div>
+        <ol class="akis-liste">
+          <li class="asama">k sayıdaki veri noktası seçilir ve bunların ortalaması hesaplanır.</li>
+          <li class="asama">En eski veri noktası hesaptan çıkarılır, yerine yeni veri noktası eklenir ve ortalama yeniden hesaplanır.</li>
+          <li class="asama">Bu işlem bütün veriler için uygulanır.</li>
+        </ol>
+      </div>
+      <div class="akis-slayt"><h4>Hareketli ortalamanın özellikleri</h4>
+        <ul class="akis-liste">
+          <li class="asama">Her gözleme eşit ağırlık verilir.</li>
+          <li class="asama">Her ortalamada yer alan veri noktası sayısı sabittir.</li>
+          <li class="asama">Hareketli ortalama ile eğilim ya da mevsimsellik tam anlamıyla kontrol altına alınamaz.</li>
+        </ul>
+        <div class="asama info-box">k = 1 naive öngörüdür; k = t basit ortalamadır. Hareketli ortalama bu ikisinin arasındadır.</div>
+      </div>
+      <div class="akis-slayt"><h4>Yakıt verisinde k = 5: 29. hafta</h4>
+        <p class="asama">29. hafta için son beş haftanın (24-28) ortalaması alınır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>29</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>282</mn><mo>+</mo><mn>271</mn><mo>+</mo><mn>245</mn><mo>+</mo><mn>260</mn><mo>+</mo><mn>250</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1308</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>261,6</mn></mrow></math></div>
+        <p class="asama">Öngörü hatası:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mrow><mn>29</mn></mrow></msub><mo>=</mo><mn>302</mn><mo>−</mo><mn>261,6</mn><mo>=</mo><mn>40,4</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>31. hafta için öngörü</h4>
+        <p class="asama">Pencere iki hafta kayar: 24 ve 25. haftalar çıkar, 29 ve 30. haftalar girer.</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>31</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>285</mn><mo>+</mo><mn>302</mn><mo>+</mo><mn>282</mn><mo>+</mo><mn>271</mn><mo>+</mo><mn>245</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1385</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>277</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Hareketli ortalama adım adım</h4>
+        <div class="widget"><div class="rs-kutu" id="ho-kutu" data-adimli>
       <p class="sg">Yalnız son k gözlemin ortalaması alınır; her yeni gözlemde en eskisi çıkar. Yakıt verisi; sunumdaki hesap k = 5.</p>
       <div class="rs-pano ch-pano">
         <div class="rs-hucre c-mavi" id="ho-p-m"><span>M<sub>28</sub></span><b>?</b><i>2. adım</i></div>
@@ -710,17 +963,55 @@
         <div><div class="rs-icerik" id="ho-icerik"></div></div>
       </div>
       <div class="rs-gez"><button id="ho-geri">‹ Önceki adım</button><button id="ho-ileri">Sonraki adım ›</button></div>
+    </div></div>
+      </div>
+      <div class="akis-slayt"><h4>Hareketli ortalama grafikte</h4>
+        <div class="widget"><div class="chart-wrap-sm kwn"><canvas id="c-ho"></canvas></div></div>
+        <p class="asama">Öngörü çizgisi seriyi bir adım geriden izler. Hata ölçüleri her k için aynı haftalardan (11-28) hesaplanır.</p>
+      </div>
     </div>
-    <div class="chart-wrap-sm kwn"><canvas id="c-ho"></canvas></div>
-    <div class="info-box">k = 1 naive öngörüdür; k = t basit ortalamadır. Hareketli ortalama bu ikisinin arasındadır. Hata ölçüleri her k için aynı haftalardan (11-28) hesaplanır.</div>
   </div>
 </section>
 
 <section class="section" id="s7">
   <div class="section-header"><span class="num">7</span>Çift Hareketli Ortalama Adım Adım</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mspace width="2em" /><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mi>t</mi></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="2em" /><mo stretchy="false">(</mo><mi>k</mi><mo>=</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><mn>2</mn><msub><mi>M</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo>,</mo><mspace width="2em" /><msub><mi>b</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="false">(</mo><msub><mi>M</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>p</mi></mrow></math></div>
-    <div class="rs-kutu" id="ch-kutu" data-adimli>
+    <div class="akis" id="akis-s7">
+      <div class="akis-slayt"><h4>Çift hareketli ortalama</h4>
+        <p class="asama">Öngörüsü yapılacak serinin eğilime sahip olması durumunda uygulanır.</p>
+        <p class="asama">Veri setine iki defa ardışık hareketli ortalama uygulanır. Önce M<sub>t</sub> hareketli ortalamaları hesaplanır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math></div>
+        <p class="asama">M<sub>t</sub> serisine bir kez daha hareketli ortalama uygulanarak M′<sub>t</sub> serisi elde edilir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mi>t</mi></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>M</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Neden ikinci bir ortalama?</h4>
+        <p class="asama">Eğilimli seride M<sub>t</sub> gerçek düzeyin gerisinde kalır. M′<sub>t</sub> de M<sub>t</sub>'nin aynı kadar gerisinde kalır.</p>
+        <p class="asama">Bu yüzden iki ortalama arasındaki fark (M<sub>t</sub> − M′<sub>t</sub>), gecikmenin büyüklüğünü verir.</p>
+        <p class="asama">İlk ve ikinci ortalama arasındaki fark ilk ortalamaya eklenerek düzey düzeltilir:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><msub><mi>M</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>M</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msub><mi>M</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup></mrow></math></div>
+        <p class="asama">Eğim katsayısına benzer bir düzeltme faktörü de hesaplanır:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>b</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="0.167em" /><mo stretchy="false">(</mo><msub><mi>M</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>M</mi><mi>t</mi><mi>′</mi></msubsup><mo stretchy="false">)</mo></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Öngörü denklemi</h4>
+        <p class="asama">p dönem sonrası için öngörü, düzeltilmiş düzeye p dönemlik eğim eklenerek bulunur:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>p</mi></mrow></math></div>
+        <p class="asama">k = 3 için 2/(k − 1) = 1 olduğundan b<sub>t</sub> = M<sub>t</sub> − M′<sub>t</sub> olur.</p>
+      </div>
+      <div class="akis-slayt"><h4>Örnek: kira verisi</h4>
+        <p class="asama">15 haftalık kira verisi kullanılır. Seride belirgin bir artan eğilim vardır.</p>
+        <p class="asama">Önce tek hareketli ortalama (k = 3) ile öngörü yapılırsa (Ŷ<sub>t+1</sub> = M<sub>t</sub>) hataların hepsi pozitif çıkar:</p>
+        <div class="asama warn-box">Tek hareketli ortalama eğilimli seride sistematik olarak düşük öngörür.</div>
+      </div>
+      <div class="akis-slayt"><h4>Kira verisinde 6. hafta öngörüsü</h4>
+        <p class="asama">Üç haftalık ortalamalar: M<sub>3</sub> = 659, M<sub>4</sub> = 665, M<sub>5</sub> = 670. İkinci ortalama:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msubsup><mi>M</mi><mn>5</mn><mi>′</mi></msubsup><mo>=</mo><mfrac><mrow><mn>670</mn><mo>+</mo><mn>665</mn><mo>+</mo><mn>659</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>664,7</mn></mrow></math></div>
+        <p class="asama">Düzey ve eğim:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>670</mn><mo stretchy="false">)</mo><mo>−</mo><mn>664,7</mn><mo>=</mo><mn>675,3</mn><mo>,</mo><mspace width="2em" /><msub><mi>b</mi><mn>5</mn></msub><mo>=</mo><mn>670</mn><mo>−</mo><mn>664,7</mn><mo>=</mo><mn>5,3</mn></mrow></math></div>
+        <p class="asama">6. hafta öngörüsü (p = 1) ve hatası:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mn>6</mn></msub><mo>=</mo><msub><mi>a</mi><mn>5</mn></msub><mo>+</mo><msub><mi>b</mi><mn>5</mn></msub><mo>=</mo><mn>680,7</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mn>6</mn></msub><mo>=</mo><mn>671</mn><mo>−</mo><mn>680,7</mn><mo>=</mo><mo>−</mo><mn>9,7</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Çift hareketli ortalama adım adım</h4>
+        <div class="widget"><div class="rs-kutu" id="ch-kutu" data-adimli>
       <p class="sg">Eğilimli seride tek hareketli ortalama geride kalır. İkinci bir hareketli ortalama bu gecikmeyi ölçer, düzey ve eğim düzeltilir. Kira verisi, k = 3.</p>
       <div class="rs-pano ch-pano">
         <div class="rs-hucre c-mavi" id="ch-p-m"><span>M<sub>15</sub></span><b>?</b><i>2. adım</i></div>
@@ -736,6 +1027,8 @@
         <div><div class="rs-icerik" id="ch-icerik"></div></div>
       </div>
       <div class="rs-gez"><button id="ch-geri">‹ Önceki adım</button><button id="ch-ileri">Sonraki adım ›</button></div>
+    </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -743,73 +1036,194 @@
 <section class="section" id="s8">
   <div class="section-header"><span class="num">8</span>Tek mi, Çift mi?</div>
   <div class="section-body">
-    <div class="formula">Tek HO: <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mi>t</mi></msub></mrow></math> &nbsp;&nbsp;&nbsp; Çift HO: <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub></mrow></math></div>
-    <p>Kira verisinde iki öngörüyü karşılaştırın: tek hareketli ortalama (Ŷ<sub>t+1</sub> = M<sub>t</sub>) ve çift hareketli ortalama (Ŷ<sub>t+1</sub> = a<sub>t</sub> + b<sub>t</sub>). İkisi de 6-15. haftalar için öngörü üretir.</p>
-    <div class="chart-wrap kwn"><canvas id="c-ch"></canvas></div>
-    <div class="stat-grid">
+    <div class="akis" id="akis-s8">
+      <div class="akis-slayt"><h4>Tek ve çift hareketli ortalama grafikte</h4>
+        <p class="asama">Kira verisinde iki öngörü karşılaştırılır: tek hareketli ortalama (Ŷ<sub>t+1</sub> = M<sub>t</sub>) ve çift hareketli ortalama (Ŷ<sub>t+1</sub> = a<sub>t</sub> + b<sub>t</sub>).</p>
+        <div class="widget"><div class="chart-wrap kwn"><canvas id="c-ch"></canvas></div></div>
+      </div>
+      <div class="akis-slayt"><h4>Hangisi daha iyi?</h4>
+        <div class="widget"><div class="stat-grid">
       <div class="stat-card"><div class="label">Ortalama hata, tek HO</div><div class="value" id="ch-s1">?</div></div>
       <div class="stat-card"><div class="label">Ortalama hata, çift HO</div><div class="value" id="ch-s2">?</div></div>
       <div class="stat-card"><div class="label">MSE, tek HO</div><div class="value" id="ch-s3">?</div></div>
       <div class="stat-card"><div class="label">MSE, çift HO</div><div class="value" id="ch-s4">?</div></div>
+    </div></div>
+        <div class="asama info-box">Tek hareketli ortalamanın hataları hep pozitiftir: öngörü sistematik olarak düşük kalır. Çift hareketli ortalamada hatalar iki işaretlidir; sistematik gecikme giderilmiştir.</div>
+      </div>
     </div>
-    <div class="info-box">Tek hareketli ortalamanın hataları hep pozitiftir: öngörü sistematik olarak düşük kalır (öngörü sapması, 2. bölüm). Çift hareketli ortalamada hatalar iki işaretlidir, sapma sıfıra yaklaşır.</div>
   </div>
 </section>
 
 <!-- ================= Kısım 4 ================= -->
 <div class="part-title">Kısım 4 · Üstel Düzeltme</div>
 <section class="section" id="s9">
-  <div class="section-header"><span class="num">9</span>Üstel Ağırlıklar</div>
+  <div class="section-header"><span class="num">9</span>Üstel Düzeltme</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>=</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>+</mo><mi>α</mi><mspace width="0.167em" /><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em" /><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow></math></div>
-    <div class="formula ua-canli" id="ua-f1"></div>
-    <p>Üstel düzeltme öngörüyü son gözlemin ışığında sürekli düzeltir. Yeni öngörü, yeni gözlem ile eski öngörünün ağırlıklı ortalamasıdır.</p>
-    <div class="note sg">İkinci yazım hata düzeltme biçimidir: eski öngörüye son hatanın α katı eklenir.</div>
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mi>α</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>α</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>…</mo></mrow></math></div>
-    <div class="formula ua-canli" id="ua-f2"></div>
-    <div class="controls"><span class="kayd"><label>α = <b id="ua-l">0,3</b></label><input type="range" id="ua" min="0.05" max="0.95" step="0.05" value="0.3"></span><span class="kayd"><label>t = <b id="uat-l">6</b></label><input type="range" id="uat" min="1" max="24" step="1" value="6"></span></div>
-    <div class="ipucu">t değerini formüldeki oklarla, çubukla ya da tabloda bir dönemin üzerine gelerek (telefonda dokunarak) değiştirin: yukarıdaki iki formül o dönemin indisleriyle yazılır, öngörü sağda testere sayılarıyla hesaplanır; ağırlık sütunu her gözlemin bu öngörüdeki payını gösterir.</div>
-    <div class="rk-yan ud-yan">
-      <div class="tscroll" style="max-height:330px" id="ua-kap"><table class="lagtab" id="ua-tab"></table></div>
-      <div class="rs-yaz holt-f" id="ua-hesap"></div>
+    <div class="akis" id="akis-s9">
+      <div class="akis-slayt"><h4>Üstel düzeltme</h4>
+        <p class="asama">Üstel düzeltme, en son tecrübenin ışığında öngörüyü sürekli olarak düzelten bir yöntemdir.</p>
+        <p class="asama">Yeni öngörü iki bilginin ağırlıklı ortalamasıdır: yeni gözlem ve eski öngörü.</p>
+        <div class="asama formula">Yeni öngörü = α × (yeni gözlem) + (1 − α) × (eski öngörü)</div>
+        <p class="asama">Simgelerle:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>,</mo><mspace width="2em" /><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>α ne anlatır?</h4>
+        <p class="asama">α, düzeltme sabitidir: yeni gözleme verilen ağırlıktır. Eski öngörünün ağırlığı 1 − α'dır.</p>
+        <div class="asama akis-iki">
+          <div class="card"><b>α büyükse</b> (örneğin 0,6): öngörü yeni gözleme hızlı tepki verir.</div>
+          <div class="card"><b>α küçükse</b> (örneğin 0,1): öngörü yavaş değişir, rassal dalgalanmaya az tepki verir.</div>
+        </div>
+      </div>
+      <div class="akis-slayt"><h4>Aynı formülün hata düzeltme biçimi</h4>
+        <p class="asama">Üstel düzeltme formülünden başlayalım:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub></mrow></math></div>
+        <p class="asama">Sağdaki (1 − α)Ŷ<sub>t</sub> terimini açalım: (1 − α)Ŷ<sub>t</sub> = Ŷ<sub>t</sub> − αŶ<sub>t</sub>. Bunu formülde yerine yazınca:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>−</mo><mi>α</mi><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub></mrow></math></div>
+        <p class="asama">α'lı iki terimi α parantezinde birlikte yazalım:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>+</mo><mi>α</mi><mspace width="0.167em" /><mo stretchy="false">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></div>
+        <p class="asama">Parantez içi son dönemin öngörü hatasıdır (e<sub>t</sub>). Yani:</p>
+        <div class="asama formula">Yeni öngörü = eski öngörü + α × son hata</div>
+      </div>
+      <div class="akis-slayt"><h4>Örnek: testere verisinde ilk adımlar</h4>
+        <p class="asama">Aynı testere verisi kullanılır. Başlangıç için ilk öngörü ilk gözleme eşit alınır: Ŷ<sub>1</sub> = Ŷ<sub>2</sub> = Y<sub>1</sub> = 500.</p>
+        <p class="asama">Y<sub>2</sub> = 350 gözlendi. α = 0,1 ile 3. çeyreğin öngörüsü:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mn>3</mn></msub><mo>=</mo><mn>0,1</mn><mo>×</mo><mn>350</mn><mo>+</mo><mn>0,9</mn><mo>×</mo><mn>500</mn><mo>=</mo><mn>35</mn><mo>+</mo><mn>450</mn><mo>=</mo><mn>485</mn></mrow></math></div>
+        <p class="asama">Y<sub>3</sub> = 250 gözlendi. 4. çeyreğin öngörüsü:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mn>4</mn></msub><mo>=</mo><mn>0,1</mn><mo>×</mo><mn>250</mn><mo>+</mo><mn>0,9</mn><mo>×</mo><mn>485</mn><mo>=</mo><mn>25</mn><mo>+</mo><mn>436,5</mn><mo>=</mo><mn>461,5</mn></mrow></math></div>
+        <p class="asama">Her öngörü bir önceki öngörüden ve son gözlemden hesaplanır; işlem böyle sürer.</p>
+      </div>
     </div>
-    <div class="info-box" id="ua-not"></div>
   </div>
 </section>
 
 <section class="section" id="s10">
   <div class="section-header"><span class="num">10</span>α'yı Seçmek</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi></mrow></msub><mo>=</mo><mi>α</mi><mspace width="0.167em" /><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></div>
-    <p>Testere verisi, sunumdaki tablo (slayt 45). Başlangıç Ŷ<sub>1</sub> = Ŷ<sub>2</sub> = Y<sub>1</sub> = 500. <strong>Her satırın öngörüsü bir üst satırdan gelir:</strong> üst satırın gözlemi Y ve öngörüsü Ŷ. Sunumdaki iki değer α = 0,1 ve α = 0,6; düğmeyle ya da çubukla seçin.</p>
-    <div class="controls" id="ud-btn"><span class="kayd"><label>α = <b id="ud-l">0,1</b></label><input type="range" id="ud" min="0.01" max="0.99" step="0.01" value="0.1"></span><button data-a="0.1">0,1</button><button data-a="0.6">0,6</button></div>
-    <div class="ipucu">Bir öngörünün üzerine gelin (telefonda dokunun): onu oluşturan iki değer üst satırda sarı ile seçili görünür, hesabı sağda büyük yazılır.</div>
-    <div class="rk-yan ud-yan">
+    <div class="akis" id="akis-s10">
+      <div class="akis-slayt"><h4>İki α ile tablo</h4>
+        <p class="asama">Sunumdaki tablo (α = 0,1 ve α = 0,6). Her satırın öngörüsü bir üst satırdan gelir: üst satırın gözlemi Y ve öngörüsü Ŷ. α'yı değiştirerek tabloyu yeniden hesaplatın.</p>
+        <div class="widget">
+          <div class="controls" id="ud-btn"><span class="kayd"><label>α = <b id="ud-l">0,1</b></label><input type="range" id="ud" min="0.01" max="0.99" step="0.01" value="0.1"></span><button data-a="0.1">0,1</button><button data-a="0.6">0,6</button></div>
+          <div class="rk-yan ud-yan">
       <div class="tscroll" style="max-height:470px" id="ud-kap"><table class="lagtab" id="ud-tab"></table></div>
       <div class="rs-yaz holt-f" id="ud-hesap"></div>
     </div>
-    <div class="chart-wrap-sm kwn"><canvas id="c-ud"></canvas></div>
-    <div class="stat-grid">
+        </div>
+      </div>
+      <div class="akis-slayt"><h4>Öngörü ve hata ölçüleri</h4>
+        <div class="widget">
+          <div class="chart-wrap-sm kwn"><canvas id="c-ud"></canvas></div>
+          <div class="stat-grid">
       <div class="stat-card"><div class="label">MSE, t = 2-24</div><div class="value" id="ud-mse">?</div></div>
       <div class="stat-card"><div class="label">MAD, t = 2-24</div><div class="value" id="ud-mad">?</div></div>
       <div class="stat-card"><div class="label">Ŷ<sub>25</sub> (2008-1)</div><div class="value" id="ud-y25">?</div></div>
       <div class="stat-card"><div class="label">e<sub>25</sub></div><div class="value" id="ud-e25">?</div></div>
     </div>
-    <div class="chart-wrap-sm kwn"><canvas id="c-udm"></canvas></div>
-    <div class="info-box" id="ud-not"></div>
+        </div>
+      </div>
+      <div class="akis-slayt"><h4>Hangi α daha iyi?</h4>
+        <div class="widget"><div class="chart-wrap-sm kwn"><canvas id="c-udm"></canvas></div></div>
+        <div class="asama"><div class="info-box" id="ud-not"></div></div>
+      </div>
+      <div class="akis-slayt"><h4>Basit üstel düzeltmenin sınırı</h4>
+        <p class="asama">2008-1 için öngörüler α = 0,1 ile 469,1, α = 0,6 ile 576,0'dır. Gerçekleşen değer 850'dir.</p>
+        <div class="asama warn-box">İki öngörü de gerçekleşen değerin çok altındadır: basit üstel düzeltme eğilimi izlemez.</div>
+        <p class="asama">Eğilimi izlemek için düzeyin yanında eğimi de düzelten bir yönteme ihtiyaç vardır: Holt yöntemi.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="s11">
   <div class="section-header"><span class="num">11</span>Holt Yöntemi Adım Adım</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em" /><msub><mi>T</mi><mi>t</mi></msub><mo>=</mo><mi>β</mi><mo stretchy="false">(</mo><msub><mi>L</mi><mi>t</mi></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="1em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mi>t</mi></msub><mo>+</mo><mi>p</mi><mspace width="0.167em" /><msub><mi>T</mi><mi>t</mi></msub></mrow></math></div>
-    <p>Basit üstel düzeltme yalnız düzeyi izler; eğilimli seride geride kalır. Holt (1957; 2004) yöntemi düzeyi (L) ve eğimi (T) ayrı sabitlerle düzeltir.</p>
-    <div class="controls"><span class="kayd"><label>Dönem t = <b id="hd-t-l">2</b></label><input type="range" id="hd-t" min="2" max="25" step="1" value="2"></span><span class="note" style="margin:0">α = 0,3; β = 0,1; L<sub>1</sub> = 500; T<sub>1</sub> = 0</span></div>
-    <div class="ipucu">Tablodaki bir değerin üzerine gelin: onu oluşturan değerler sarı ile seçili görünür.</div>
-    <div class="rk-yan">
+    <div class="akis" id="akis-s11">
+      <div class="akis-slayt"><h4>Basit üstel düzeltme neden yetmez?</h4>
+        <p class="asama">Basit üstel düzeltme, serinin bir düzey etrafında dalgalandığını ve bu düzeyin yalnızca ara sıra değiştiğini varsayar; her dönem yaptığı iş, bu düzeyin tahminini yeni gözlemle güncellemektir.</p>
+        <p class="asama">Seri sürekli artıyorsa öngörü her dönem gerçekleşen değerlerin gerisinde kalır. Testere verisinde 2008-1 için iki α ile bulunan öngörüler 469,1 ve 576,0 idi; gerçekleşen değer ise 850'dir.</p>
+        <div class="asama info-box">Seri belirgin biçimde artıyor ya da azalıyorsa öngörü yalnız bugünkü düzeyi değil, serinin her dönem ne kadar değiştiğini de hesaba katmalıdır. Holt yöntemi bu ikinci bilgiyi, yani eğimi, ayrıca izler.</div>
+      </div>
+      <div class="akis-slayt"><h4>Doğrusal eğilim ne demektir?</h4>
+        <p class="asama">Eğilim (trend), serinin uzun dönemde izlediği artma ya da azalma yönüdür. Doğrusal eğilimde seri her dönem yaklaşık aynı miktarda artar ya da azalır; zamana karşı çizildiğinde noktalar bir doğru etrafında dağılır.</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>≈</mo><mi>a</mi><mo>+</mo><mi>b</mi><mspace width="0.167em" /><mi>t</mi></mrow></math></div>
+        <p class="asama">Burada a başlangıç düzeyi, b ise eğimdir, yani dönem başına artış miktarıdır. Örneğin satışlar her çeyrek yaklaşık 10 birim artıyorsa b = 10'dur; bugünkü düzey 500 ise üç çeyrek sonrası için 500 + 3 × 10 = 530 beklenir.</p>
+        <p class="asama">Holt yönteminin öngörü denklemi tam olarak bu hesabı yapar: bugünkü düzeye, ileri gidilen dönem sayısı kadar eğim ekler.</p>
+      </div>
+      <div class="akis-slayt"><h4>Başka eğilim türleri</h4>
+        <p class="asama">Eğilim her zaman doğrusal değildir. Sık karşılaşılan türler şunlardır:</p>
+        <table class="asama akis-tablo">
+          <tr><th>Tür</th><th>Seri nasıl değişir?</th><th>Biçim</th></tr>
+          <tr><td>Doğrusal</td><td>her dönem aynı miktarda (sabit artış)</td><td>Y = a + bt</td></tr>
+          <tr><td>Üstel (çarpımsal)</td><td>her dönem aynı oranda (sabit büyüme hızı); naive yöntemlerdeki oran düzeltmesi bu varsayıma dayanır</td><td>Y = a(1 + g)<sup>t</sup></td></tr>
+          <tr><td>Eğrisel (kuadratik)</td><td>artış miktarı zamanla büyür ya da küçülür</td><td>Y = a + bt + ct<sup>2</sup></td></tr>
+          <tr><td>Sönümlü (damped)</td><td>artış giderek yavaşlar, seri bir düzeye yaklaşır; Gardner ve McKenzie (1985)</td><td>eğim her dönem küçülür</td></tr>
+        </table>
+        <p class="asama">Holt yöntemi doğrusal eğilim için kurulmuştur. Kaynak kitapta bu nedenle Holt'un doğrusal üstel düzeltmesi (Holt's linear exponential smoothing) adıyla geçer; çift üstel düzeltme (double exponential smoothing) olarak da anılır.</p>
+      </div>
+      <div class="akis-slayt"><h4>Sabit değil, yerel doğrusal eğilim</h4>
+        <p class="asama">Serinin tamamına tek bir doğru uydurmak, yani a ile b'yi regresyonla bir kez tahmin etmek, eğimin hiç değişmediğini varsayar. İş ve ekonomi serilerinde bu varsayım nadiren geçerlidir: büyüme bazı dönemlerde hızlanır, bazı dönemlerde yavaşlar.</p>
+        <p class="asama">Holt (1957; 2004) bu nedenle yerel doğrusal eğilim kullanır: seri her dönemde kısa bir doğru parçası gibi düşünülür ve bu doğrunun hem düzeyi hem eğimi yeni gözlem geldikçe güncellenir.</p>
+        <div class="asama info-box">Kısacası öngörü her zaman bir doğru üzerindedir, ancak bu doğru her dönem yeniden çizilir.</div>
+      </div>
+      <div class="akis-slayt"><h4>Düzey ve eğim: iki ayrı düzeltme</h4>
+        <p class="asama">Holt yöntemi iki büyüklüğü izler. Düzey L<sub>t</sub>, serinin bu dönemdeki rastlantısal dalgalanmadan arındırılmış değeridir. Eğim T<sub>t</sub>, serinin dönem başına artış miktarıdır.</p>
+        <p class="asama">Her biri kendi düzeltme sabitiyle güncellenir: düzey için α, eğim için β. Böylece düzeyin ve eğimin ne hızla uyarlanacağı ayrı ayrı seçilebilir; yöntemin esnekliği buradan gelir.</p>
+        <p class="asama">Sabitler büyüdükçe tahminler verilere daha yakından uyar ve hızla değişir; küçüldükçe daha düzgün bir seyir izler.</p>
+      </div>
+      <div class="akis-slayt"><h4>1. Düzey denklemi</h4>
+        <p class="asama">Bu dönemin düzeyi için elimizde iki tahmin vardır. Birincisi yeni gözlemin kendisidir: Y<sub>t</sub>. İkincisi geçen dönemden gelen tahmindir: geçen dönemin düzeyine bir dönemlik eğim eklenir, L<sub>t−1</sub> + T<sub>t−1</sub>.</p>
+        <p class="asama">Yeni düzey bu iki tahminin ağırlıklı ortalamasıdır; gözleme α, geçmişten gelen tahmine 1 − α ağırlık verilir.</p>
+        <div class="asama formula">Yeni düzey = α × (yeni gözlem) + (1 − α) × (önceki düzey + önceki eğim)</div>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
+        <p class="asama">Basit üstel düzeltmeden tek farkı T<sub>t−1</sub> terimidir. Seride eğilim yoksa bu terim sıfırdır ve denklem basit üstel düzeltmeye döner.</p>
+      </div>
+      <div class="akis-slayt"><h4>2. Eğim (trend) denklemi</h4>
+        <p class="asama">Bu dönemin eğimi için de iki tahmin vardır: düzeyin son dönemde ne kadar değiştiği, L<sub>t</sub> − L<sub>t−1</sub>, ve geçen dönemin eğimi, T<sub>t−1</sub>.</p>
+        <p class="asama">Yeni eğim bu ikisinin ağırlıklı ortalamasıdır; ağırlıklar β ve 1 − β'dır. Mantık düzey denklemiyle aynıdır, ancak bu kez düzeltilen şey gözlem değil eğimdir.</p>
+        <div class="asama formula">Yeni eğim = β × (düzeydeki son değişim) + (1 − β) × (önceki eğim)</div>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>T</mi><mi>t</mi></msub><mo>=</mo><mi>β</mi><mspace width="0.167em" /><mo stretchy="false">(</mo><msub><mi>L</mi><mi>t</mi></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></div>
+        <p class="asama">β küçük seçilirse tek bir dönemdeki sıçrama eğimi fazla değiştirmez; eğim yavaş ve düzgün güncellenir.</p>
+      </div>
+      <div class="akis-slayt"><h4>3. Öngörü denklemi</h4>
+        <p class="asama">t döneminde p dönem sonrası için öngörü, bugünkü düzeyden başlanıp ileri gidilen her dönem için bir eğim eklenerek bulunur:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mi>t</mi></msub><mo>+</mo><mi>p</mi><mspace width="0.167em" /><msub><mi>T</mi><mi>t</mi></msub></mrow></math></div>
+        <p class="asama">Öngörüler, başlangıcı L<sub>t</sub> ve eğimi T<sub>t</sub> olan bir doğru üzerinde yer alır; bu, a + bt doğrusunun bugünden başlatılmış hâlidir.</p>
+        <table class="asama akis-tablo">
+          <tr><th>Simge</th><th>Anlamı</th></tr>
+          <tr><td>L<sub>t</sub></td><td>düzey: t dönemindeki düzeltilmiş değer</td></tr>
+          <tr><td>T<sub>t</sub></td><td>eğim: dönem başına artış tahmini</td></tr>
+          <tr><td>α</td><td>düzey için düzeltme sabiti, 0 &lt; α &lt; 1</td></tr>
+          <tr><td>β</td><td>eğim için düzeltme sabiti, 0 &lt; β &lt; 1</td></tr>
+          <tr><td>p</td><td>öngörü ufku (kaç dönem ileri)</td></tr>
+        </table>
+      </div>
+      <div class="akis-slayt"><h4>Testere verisinde ilk adım</h4>
+        <p class="asama">Başlamak için L ve T'nin ilk değerleri gerekir. Kaynak kitap iki yol verir: L<sub>1</sub> = Y<sub>1</sub> ve T<sub>1</sub> = 0 almak ya da ilk beş altı gözleme bir doğru uydurup sabitini düzey, eğimini T<sub>1</sub> olarak kullanmak. Burada birinci yol kullanılır.</p>
+        <p class="asama">α = 0,3 ve β = 0,1 alınır. Başlangıç: L<sub>1</sub> = Y<sub>1</sub> = 500, T<sub>1</sub> = 0. İkinci çeyrekte Y<sub>2</sub> = 350.</p>
+        <p class="asama">1. Düzey:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>=</mo><mn>0,3</mn><mo stretchy="false">(</mo><mn>350</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0,7</mn><mo stretchy="false">(</mo><mn>500</mn><mo>+</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>105</mn><mo>+</mo><mn>350</mn><mo>=</mo><mn>455</mn></mrow></math></div>
+        <p class="asama">2. Eğim:</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>0,1</mn><mo stretchy="false">(</mo><mn>455</mn><mo>−</mo><mn>500</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0,9</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>4,5</mn></mrow></math></div>
+        <p class="asama">3. Öngörü ve 4. hata (Y<sub>3</sub> = 250):</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mn>3</mn></msub><mo>=</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>455</mn><mo>−</mo><mn>4,5</mn><mo>=</mo><mn>450,5</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mn>3</mn></msub><mo>=</mo><mn>250</mn><mo>−</mo><mn>450,5</mn><mo>=</mo><mo>−</mo><mn>200,5</mn></mrow></math></div>
+      </div>
+      <div class="akis-slayt"><h4>Holt tablosu adım adım</h4>
+        <p class="asama">Dönemi ilerletin; her satır bir önceki satırın düzey ve eğiminden hesaplanır.</p>
+        <div class="widget">
+          <div class="controls"><span class="kayd"><label>Dönem t = <b id="hd-t-l">2</b></label><input type="range" id="hd-t" min="2" max="25" step="1" value="2"></span><span class="note" style="margin:0">α = 0,3; β = 0,1; L<sub>1</sub> = 500; T<sub>1</sub> = 0</span></div>
+          <div class="rk-yan">
       <div class="tscroll" style="max-height:440px" id="hd-kap"><table class="lagtab" id="hd-tab"></table></div>
       <div class="rs-yaz holt-f" id="hd-hesap"></div>
+    </div>
+        </div>
+      </div>
+      <div class="akis-slayt"><h4>2008-1 için öngörü</h4>
+        <p class="asama">2007-4'te (t = 24) Y<sub>24</sub> = 650; önceki düzey L<sub>23</sub> = 517,6, önceki eğim T<sub>23</sub> = 9,8.</p>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mn>24</mn></mrow></msub><mo>=</mo><mn>0,3</mn><mo stretchy="false">(</mo><mn>650</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0,7</mn><mo stretchy="false">(</mo><mn>517,6</mn><mo>+</mo><mn>9,8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>564,2</mn></mrow></math></div>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mn>24</mn></mrow></msub><mo>=</mo><mn>0,1</mn><mo stretchy="false">(</mo><mn>564,2</mn><mo>−</mo><mn>517,6</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0,9</mn><mo stretchy="false">(</mo><mn>9,8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>13,5</mn></mrow></math></div>
+        <div class="asama formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>25</mn></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mn>24</mn></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mn>24</mn></mrow></msub><mo>=</mo><mn>564,2</mn><mo>+</mo><mn>13,5</mn><mo>=</mo><mn>577,7</mn><mo>,</mo><mspace width="2em" /><msub><mi>e</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mn>850</mn><mo>−</mo><mn>577,7</mn><mo>=</mo><mn>272,3</mn></mrow></math></div>
+        <p class="asama">Aynı çeyrek için basit üstel düzeltme 469,1 (α = 0,1) ve 576,0 (α = 0,6) öngörüyordu.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -817,21 +1231,30 @@
 <section class="section" id="s12">
   <div class="section-header"><span class="num">12</span>Holt Laboratuvarı</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em" /><msub><mi>T</mi><mi>t</mi></msub><mo>=</mo><mi>β</mi><mo stretchy="false">(</mo><msub><mi>L</mi><mi>t</mi></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo><msub><mi>T</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="1em" /><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mrow><mn>24</mn><mo>+</mo><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mn>24</mn></mrow></msub><mo>+</mo><mi>p</mi><mspace width="0.167em" /><msub><mi>T</mi><mrow><mn>24</mn></mrow></msub></mrow></math></div>
-    <p>α düzeyin, β eğimin ne hızla güncellendiğini belirler. Sabitleri değiştirin; 2008 öngörüleri 2007-4'teki düzey ve eğimden <span class="eq">Ŷ<sub>24+p</sub> = L<sub>24</sub> + p·T<sub>24</sub></span> ile yapılır (p = 1, …, 4).</p>
-    <div class="controls">
+    <div class="akis" id="akis-s12">
+      <div class="akis-slayt"><h4>α ve β'yı değiştirin</h4>
+        <p class="asama">α düzeyin, β eğimin ne hızla güncellendiğini belirler. 2008 öngörüleri 2007-4'teki düzey ve eğimden yapılır: Ŷ<sub>24+p</sub> = L<sub>24</sub> + p·T<sub>24</sub> (p = 1, …, 4).</p>
+        <div class="widget">
+          <div class="controls">
       <span class="kayd"><label>α = <b id="hl-a-l">0,3</b></label><input type="range" id="hl-a" min="0.05" max="0.95" step="0.05" value="0.3"></span>
       <span class="kayd"><label>β = <b id="hl-b-l">0,1</b></label><input type="range" id="hl-b" min="0.05" max="0.95" step="0.05" value="0.1"></span>
       <button id="hl-sifir">α = 0,3; β = 0,1</button>
     </div>
-    <div class="chart-wrap kwn"><canvas id="c-hl"></canvas></div>
-    <div class="stat-grid">
+          <div class="chart-wrap kwn"><canvas id="c-hl"></canvas></div>
+          <div class="stat-grid">
       <div class="stat-card"><div class="label">MSE, t = 2-24</div><div class="value" id="hl-mse">?</div></div>
       <div class="stat-card"><div class="label">MAD, t = 2-24</div><div class="value" id="hl-mad">?</div></div>
       <div class="stat-card"><div class="label">T<sub>24</sub> (eğim)</div><div class="value" id="hl-t24">?</div></div>
       <div class="stat-card"><div class="label">MSE, 2008 (p = 1-4)</div><div class="value" id="hl-mse8">?</div></div>
     </div>
-    <div class="warn-box">Sunumdaki Minitab çıktısında MSD = 20 515,5 görünür. Minitab başlangıç düzey ve eğimini regresyonla seçer; L<sub>1</sub> = 500, T<sub>1</sub> = 0 ile aynı sabitlerden MSE = 22 380,9 çıkar. Programlar arasında başlangıç seçimi sonucu değiştirir.</div>
+        </div>
+      </div>
+      <div class="akis-slayt"><h4>Programlar neden farklı sonuç verir?</h4>
+        <p class="asama">Sunumdaki Minitab çıktısında MSD = 20 515,5 görünür.</p>
+        <p class="asama">Minitab başlangıç düzeyini ve eğimini regresyonla seçer. L<sub>1</sub> = 500, T<sub>1</sub> = 0 başlangıcıyla aynı sabitlerden MSE = 22 380,9 çıkar.</p>
+        <div class="asama warn-box">Programlar arasında başlangıç seçimi sonuçları değiştirir.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -840,12 +1263,19 @@
 <section class="section" id="s13">
   <div class="section-header"><span class="num">13</span>Yöntemleri Karşılaştırmak</div>
   <div class="section-body">
-    <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover><mi>t</mi></msub><mo>,</mo><mspace width="2em" /><mtext>MSE</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><msubsup><mi>e</mi><mi>t</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2em" /><mtext>MAD</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><mo stretchy="false">|</mo><msub><mi>e</mi><mi>t</mi></msub><mo stretchy="false">|</mo></mrow></math></div>
-    <p>Testere verisinde bütün yöntemler aynı ölçüyle: model dönemi t = 6-24 ve örneklem dışı 2008 (her çeyrekte bir adım ileri öngörü). Sütun başlığına basarak sıralayın.</p>
-    <div class="tscroll" style="max-height:none"><table class="lagtab kars" id="kr-tab"></table></div>
-    <div class="chart-wrap-sm kwn" id="kr-grafik"><canvas id="c-kr"></canvas></div>
-    <div class="info-box">Bu seride kazanan, <strong>mevsimselliği hesaba katan</strong> modellerdir. Üstel düzeltme ve Holt eğilimi izler ama çeyrekler arası düzenli dalgalanmayı modellemez; Holt yöntemine mevsim bileşeni eklemek (Winters yöntemi) bunun çözümüdür. Yöntem seçimi verinin yapısına bakılarak yapılır.</div>
-    <div class="note">2008 öngörüleri <strong>genişleyen pencereyle</strong> yapıldı: her çeyrekte bir önceki çeyreğin gerçekleşen değeri veriye eklendi, öngörü yeniden hesaplandı. <strong>Kayan pencerede</strong> ise pencere boyu sabit kalır; yeni gözlem eklenirken en eski gözlem çıkar. Bu ayrım, parametresi veriden tahmin edilen yöntemlerde (α'nın seçilmesi, ARIMA katsayıları) önem kazanır ve Box-Jenkins'ten sonra ele alınacak. Hareketli ortalamadaki "son k gözlem" de bir penceredir, ama orada öngörünün kendisini tanımlar; burada öngörünün nasıl sınandığını.</div>
+    <div class="akis" id="akis-s13">
+      <div class="akis-slayt"><h4>Bütün yöntemler aynı ölçüyle</h4>
+        <p class="asama">Testere verisinde model dönemi t = 6-24, örneklem dışı dönem 2008'dir (her çeyrekte bir adım ileri öngörü). Sütun başlığına basarak sıralayın.</p>
+        <div class="widget"><div class="tscroll" style="max-height:none"><table class="lagtab kars" id="kr-tab"></table></div></div>
+      </div>
+      <div class="akis-slayt"><h4>Karşılaştırma grafikte</h4>
+        <div class="widget"><div class="chart-wrap-sm kwn" id="kr-grafik"><canvas id="c-kr"></canvas></div></div>
+      </div>
+      <div class="akis-slayt"><h4>Sonuç</h4>
+        <div class="asama"><div class="info-box">Bu seride kazanan, <strong>mevsimselliği hesaba katan</strong> modellerdir. Üstel düzeltme ve Holt eğilimi izler ama çeyrekler arası düzenli dalgalanmayı modellemez; Holt yöntemine mevsim bileşeni eklemek (Winters yöntemi) bunun çözümüdür. Yöntem seçimi verinin yapısına bakılarak yapılır.</div></div>
+        <div class="asama"><div class="note">2008 öngörüleri <strong>genişleyen pencereyle</strong> yapıldı: her çeyrekte bir önceki çeyreğin gerçekleşen değeri veriye eklendi, öngörü yeniden hesaplandı. <strong>Kayan pencerede</strong> ise pencere boyu sabit kalır; yeni gözlem eklenirken en eski gözlem çıkar. Bu ayrım, parametresi veriden tahmin edilen yöntemlerde (α'nın seçilmesi, ARIMA katsayıları) önem kazanır ve Box-Jenkins'ten sonra ele alınacak. Hareketli ortalamadaki "son k gözlem" de bir penceredir, ama orada öngörünün kendisini tanımlar; burada öngörünün nasıl sınandığını.</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -878,7 +1308,7 @@
     </div></details>
     <details class="kd"><summary>7. Neden hep düşük?</summary><div class="kd-body">
       <p>Basit üstel düzeltme 2008-1 için α = 0,1 ile 469,1, α = 0,6 ile 576,0 öngörüyor; gerçekleşen 850. α ne olursa olsun öngörü neden düşük kalır?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Öngörü geçmiş gözlemlerin ağırlıklı ortalamasıdır, hiçbir gözlemden büyük olamaz (ağırlıklar pozitif, toplamı en çok 1). Eğilimli ve mevsimsel bir tepeyi yakalayamaz; eğilim için Holt, mevsimsellik için mevsimsel modeller gerekir.</div></details>
+      <details class="cevap"><summary>Cevap</summary><div>Her öngörü son gözlem ile bir önceki öngörünün ağırlıklı ortalamasıdır; bu yüzden o güne kadar gözlenen en büyük değeri aşamaz. Eğilimli ve mevsimsel bir tepeyi yakalayamaz; eğilim için Holt, mevsimsellik için mevsimsel modeller gerekir.</div></details>
     </div></details>
     <details class="kd"><summary>8. Çift hareketli ortalamada k = 3</summary><div class="kd-body">
       <p>b<sub>t</sub> = 2(M<sub>t</sub> − M′<sub>t</sub>)/(k − 1) formülünde k = 3 için b<sub>t</sub> neye eşittir? Bu farkın eğimi neden ölçtüğünü açıklayın.</p>
@@ -1331,52 +1761,8 @@ const CH = (() => { const n = KR.length, M = KR.map((_, t) => t >= 2 ? (KR[t] + 
     cizgi('Çift HO öngörü (aₜ₋₁ + bₜ₋₁)', CH.F.map((x, t) => t >= 5 ? x : null), C.green)] }, options: eksen('Hafta', 'Kira') }));
 })();
 
-// ---------- 9: üstel ağırlıklar ----------
+// ---------- 9-10: üstel düzeltme ----------
 const sesF = a => { const F = [TS[0], TS[0]]; for (let t = 2; t <= 24; t++) F.push(F[t - 1] + a * (TS[t - 1] - F[t - 1])); return F; };  // F[t]: t. (0 tabanlı) gözlem için öngörü, t = 0..24
-(() => { let uaT = 6;   // öngörünün yapıldığı dönem: tabloda üzerine gelinen satır (başta 2003-2)
-  const vw = w => w > 0 && w < 0.0005 ? '<0,001' : v(w, 3).replace(/0+$/, '').replace(/,$/, '');
-  const kur = () => { const a = +$('ua').value, t = uaT, F = sesF(a), A = va(a), B = va(1 - a); $('ua-l').textContent = A;
-    // w[i]: Y_{i+1} gözleminin Ŷ_{t+1} içindeki ağırlığı; i = 0 başlangıç değerinin payıdır (Ŷ₂ = Y₁)
-    const w = [...Array(t)].map((_, i) => i === 0 ? (1 - a) ** (t - 1) : a * (1 - a) ** (t - 1 - i));
-    let h = `<tr><th>t</th><th>Çeyrek</th><th class="ylab">Y<sub>t</sub></th><th>Testere</th><th class="c-tur">Ağırlık (Ŷ<sub>${t + 1}</sub>)</th><th>Katkı</th></tr>`;
-    for (let j = 1; j <= 24; j++) {
-      h += `<tr data-t="${j}" class="${j === t ? 'sec' : ''}"><td>${j}</td><td>${TS_ET[j - 1]}</td><td class="ylab" data-k="UY-${j}">Y<sub>${j}</sub></td><td data-k="UY-${j}">${TS[j - 1]}</td>`
-        + (j <= t ? `<td class="c-A" data-k="UW-${j}">${vw(w[j - 1])}${j === 1 ? '<small>başlangıç</small>' : ''}</td><td data-k="UK-${j}" data-kaynak="UY-${j} UW-${j}">${v(w[j - 1] * TS[j - 1])}</td>` : '<td></td><td></td>') + '</tr>'; }
-    h += `<tr class="top"><td colspan="4">Toplam</td><td>1</td><td data-kaynak="${w.map((_, i) => 'UK-' + (i + 1)).join(' ')}">${v(F[t])}</td></tr>`;
-    $('ua-tab').innerHTML = h;
-    const i = t - 1; let p = `<div style="font-weight:700;color:var(--navy)">t = ${t} (${TS_ET[i]}) döneminde yapılan öngörü: Ŷ<sub>${t + 1}</sub></div>`;
-    if (t === 1) p += `<div>Ŷ<sub>2</sub> = Y<sub>1</sub> = <b>500</b> (başlangıç değeri)</div>`;
-    else { const yt = TS[i], ft = F[i], son = F[t], ter = [];
-      for (let j = t; j >= 2; j--) ter.push([j, w[j - 1]]);   // yeniden eskiye
-      const gos = ter.length > 4 ? ter.slice(0, 3) : ter, ara = ter.length > 4 ? ' + …' : '';
-      p += `<div><span class="o">Ağırlıklı ortalama:</span> Ŷ<sub>${t + 1}</sub> = α × Y<sub>${t}</sub> + (1 − α) × Ŷ<sub>${t}</sub></div>
-        <div class="ud-ic">= ${A} × ${yt} + ${B} × ${v(ft)} = <b>${v(son)}</b></div>
-        <div><span class="e">Hata düzeltme:</span> Ŷ<sub>${t + 1}</sub> = Ŷ<sub>${t}</sub> + α × (Y<sub>${t}</sub> − Ŷ<sub>${t}</sub>)</div>
-        <div class="ud-ic">= ${v(ft)} + ${A} × (${yt} − ${v(ft)}) = <b>${v(son)}</b></div>
-        <div><span class="d">Açılım:</span> Ŷ<sub>${t + 1}</sub> = ${gos.map(([j, x]) => `${vw(x)} × Y<sub>${j}</sub>`).join(' + ')}${ara} + ${vw(w[0])} × Y<sub>1</sub></div>
-        <div class="ud-ic">= ${gos.map(([j, x]) => `${vw(x)} × ${TS[j - 1]}`).join(' + ')}${ara} + ${vw(w[0])} × 500 = <b>${v(son)}</b></div>
-        <div><small>Üç yol aynı sayıyı verir. Son terim başlangıç değerinin payıdır (Ŷ<sub>2</sub> = Y<sub>1</sub> = 500); bütün terimler tablonun katkı sütunundadır.</small></div>`; }
-    $('ua-hesap').innerHTML = p; sunumSigdir($('ua-hesap'));
-    // Canlı formüller: üstteki iki formül seçilen dönemin indisleriyle (MathML; kurucunun ürettiği yapının aynısı)
-    const M = s => `<math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow>${s}</mrow></math>`;
-    const ix = k => `<mn class="ua-i" mathcolor="#c06f00">${k}</mn>`, mo = c => `<mo>${c}</mo>`, AL = '<mi>α</mi>';
-    const yh = k => `<msub><mover accent="true"><mrow><mi>Y</mi></mrow><mo>^</mo></mover>${ix(k)}</msub>`, yy = k => `<msub><mi>Y</mi>${ix(k)}</msub>`;
-    const pa = k => '<mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi>' + (k === 1 ? '<mo stretchy="false">)</mo>' : `<msup><mo stretchy="false">)</mo><mn>${k}</mn></msup>`);
-    const et = `<span class="ua-et"><button type="button" class="ua-ok" data-d="-1" aria-label="önceki dönem"${t === 1 ? ' disabled' : ''}>◀</button>t = ${t}<button type="button" class="ua-ok" data-d="1" aria-label="sonraki dönem"${t === 24 ? ' disabled' : ''}>▶</button></span>`; $('uat').value = t; $('uat-l').textContent = t; let f1, f2;
-    if (t === 1) f1 = f2 = M(yh(2) + mo('=') + yy(1));
-    else { f1 = M(yh(t + 1) + mo('=') + AL + yy(t) + mo('+') + pa(1) + yh(t) + mo('=') + yh(t) + mo('+') + AL + '<mspace width="0.167em" /><mo stretchy="false">(</mo>' + yy(t) + mo('−') + yh(t) + '<mo stretchy="false">)</mo>');
-      const ts = [AL + yy(t)]; if (t >= 3) ts.push(AL + pa(1) + yy(t - 1)); if (t >= 4) ts.push(AL + pa(2) + yy(t - 2));
-      f2 = M(yh(t + 1) + mo('=') + ts.join(mo('+')) + mo('+') + (t >= 4 ? mo('…') : pa(t - 1) + yy(1))); }
-    $('ua-f1').innerHTML = et + f1; $('ua-f2').innerHTML = et + f2; eqSigdir();
-    $('ua-not').innerHTML = (t === 1 ? `İlk dönemde elde yalnız başlangıç değeri vardır.` : `α = ${A} ve t = ${t} için son gözlemin (Y<sub>${t}</sub>) ağırlığı ${A}, ${t >= 4 ? `son üç gözlemin toplam ağırlığı ${v(sum(w.slice(-3)), 2)}, ` : ''}başlangıç değerinin payı ${v(w[0], 2)}.`)
-      + ` Ağırlıklar geriye doğru (1 − α) oranında üstel azalır; adı buradan gelir. α büyüdükçe öngörü son gözleme yaklaşır (α → 1 naive öngörüdür). α küçükken ve seri kısayken başlangıç değeri öngörüde ağır basar.`; };
-  const sec = e => { const tr = e.target.closest('tr[data-t]'); if (!tr) return; const t = +tr.dataset.t; if (t === uaT) return; uaT = t; kur(); };
-  $('ua-tab').addEventListener('mouseover', sec); $('ua-tab').addEventListener('click', sec);
-  const kaydir = () => { const r = $('ua-tab').querySelector('tr.sec'); if (r) $('ua-kap').scrollTop = Math.max(0, r.offsetTop - 130); };
-  $('uat').oninput = () => { uaT = +$('uat').value; kur(); kaydir(); };
-  $('s9').addEventListener('click', e => { const b = e.target.closest('.ua-ok'); if (!b) return; uaT = Math.min(24, Math.max(1, uaT + (+b.dataset.d))); kur(); kaydir(); });
-  $('ua').oninput = kur; kur(); kaydir(); })();
-
 // ---------- 10: α seçimi ----------
 (() => {
   const AL = [...Array(99)].map((_, i) => (i + 1) / 100), MS = AL.map(a => { const F = sesF(a); return mse(TS.slice(1, 24).map((y, i) => y - F[i + 1])); });
@@ -1389,16 +1775,21 @@ const sesF = a => { const F = [TS[0], TS[0]]; for (let t = 2; t <= 24; t++) F.pu
       const yc = `<td>${j}</td><td>${TS_ET[j - 1]}</td><td class="ylab" data-k="Y-${j}">Y<sub>${j}</sub></td><td data-k="Y-${j}">${TS[j - 1]}</td>`;
       let fc = '<td></td><td></td><td></td><td></td>';
       if (j <= 25) { const f = j <= 2 ? `<td class="c-A" data-k="F-${j}"${j === 2 ? ' data-kaynak="Y-1"' : ''}>${v(F[j - 1])}<small>başlangıç: Y<sub>1</sub></small></td>`
-          : `<td class="c-A" data-k="F-${j}" data-kaynak="Y-${j - 1} F-${j - 1}">${v(F[j - 1])}<small>${A} × ${TS[j - 2]} + ${B} × ${v(F[j - 2])}</small></td>`;
+          : `<td class="c-A" data-k="F-${j}" data-kaynak="Y-${j - 1} F-${j - 1}">${v(F[j - 1])}<small>${v(F[j - 2])} + ${A} × (${TS[j - 2]} − ${v(F[j - 2])})</small></td>`;
         const e = TS[j - 1] - F[j - 1], dahil = j >= 2 && j <= 24; if (dahil) liste.push({ k: j, e });
         fc = f + `<td data-k="E-${j}" data-kaynak="Y-${j} F-${j}">${v(e)}</td>` + hataTd(j, e, dahil); }
       h += `<tr data-t="${j}" class="${j >= 25 ? 'dis' : ''}">${yc}${fc}</tr>`; }
     $('ud-tab').innerHTML = h + hataAlt(liste, 6, 't = 2-24'); };
   const hesap = t => { const a = +$('ud').value, F = sesF(a), i = t - 1, A = va(a), B = va(1 - a);
     let h = `<div style="font-weight:700;color:var(--navy)">t = ${t} (${TS_ET[i]})${t === 25 ? ', örneklem dışı' : ''}</div>`;
+    // hoca isteği 2026-12-03: hesap, 9. başlıkta en son bulunan hata düzeltme biçimiyle yapılır; genel formül önce yazılır
+    h += `<div><span class="o">Formül:</span> Ŷ<sub>t+1</sub> = Ŷ<sub>t</sub> + α × (Y<sub>t</sub> − Ŷ<sub>t</sub>)</div>`;
     if (t <= 2) h += `<div>Ŷ<sub>${t}</sub> = Y<sub>1</sub> = <b>500</b> (başlangıç)</div>`;
-    else h += `<div><span class="o">Öngörü:</span> Ŷ<sub>${t}</sub> = ${A} × Y<sub>${t - 1}</sub> + ${B} × Ŷ<sub>${t - 1}</sub></div>
-      <div class="ud-ic">= ${A} × ${TS[i - 1]} + ${B} × ${v(F[i - 1])}</div><div class="ud-ic">= <b>${v(F[i])}</b></div>`;
+    else { const fe = F[i - 1], ye = TS[i - 1], ek = a * (ye - fe);
+      h += `<div><span class="o">Öngörü (t = ${t - 1}):</span> Ŷ<sub>${t}</sub> = Ŷ<sub>${t - 1}</sub> + ${A} × (Y<sub>${t - 1}</sub> − Ŷ<sub>${t - 1}</sub>)</div>
+      <div class="ud-ic">= ${v(fe)} + ${A} × (${ye} − ${v(fe)})</div>
+      <div class="ud-ic">= ${v(fe)} + ${A} × (${v(ye - fe)})</div>
+      <div class="ud-ic">= ${v(fe)} ${ek < 0 ? '−' : '+'} ${v(Math.abs(ek))} = <b>${v(F[i])}</b></div>`; }
     h += `<div><span class="e">Hata:</span> e<sub>${t}</sub> = Y<sub>${t}</sub> − Ŷ<sub>${t}</sub> = ${TS[i]} − ${v(F[i])} = <b>${v(TS[i] - F[i])}</b></div>`;
     $('ud-hesap').innerHTML = h; sunumSigdir($('ud-hesap')); };
   let udT = 3;   // hesabı gösterilen dönem: tabloda üzerine gelinen satır (başta 2002-3)
@@ -1486,6 +1877,157 @@ function holt(a, b, son = 24) { const L = [TS[0]], T = [0], F = [null, TS[0]];
   };
   kur();
 })();
+
+// ---------- AKIŞ: bölüm içi slayt slayt anlatım (hoca isteği 2026-11-25) ----------
+// .akis kabındaki her .akis-slayt bir slayttır; içindeki .asama öğeleri sırayla belirir. İleri: sıradaki adım, adımlar bitince sonraki slayt.
+// Slayt ekranında → / boşluk / tıklama ilerletir, ← geri alır, Esc çıkar. "Tümünü göster" bütün slaytları alt alta açar (okuma ve yazdırma için).
+const AKISLAR = [];
+function akisKur(kok) {
+  const slaytlar = [...kok.children].filter(c => c.classList.contains('akis-slayt')), n = slaytlar.length;
+  const bar = document.createElement('div'); bar.className = 'akis-bar';
+  bar.innerHTML = '<span class="sayac"></span><span class="ad"></span><span class="akis-noktalar"></span>' +
+    '<button type="button" class="a-geri" title="Geri (←)">‹ Geri</button><button type="button" class="a-ileri" title="İleri (→)">İleri ›</button>' +
+    '<button type="button" class="a-tam" title="Slayt ekranı (Esc ile çıkılır)">⛶ Slayt ekranı</button><button type="button" class="a-hepsi">Tümünü göster</button>';
+  const sahne = document.createElement('div'); sahne.className = 'akis-sahne';
+  slaytlar.forEach(s => sahne.appendChild(s)); kok.append(bar, sahne); kok.tabIndex = 0;
+  const q = s => bar.querySelector(s), nok = q('.akis-noktalar');
+  const adimlar = i => [...slaytlar[i].querySelectorAll('.asama')];
+  const A = { kok, s: 0, a: Math.min(1, adimlar(0).length) };
+  slaytlar.forEach((sl, i) => { const d = document.createElement('i'); d.title = `${i + 1}. ${sl.querySelector('h4').textContent}`; d.onclick = () => git(i, false); nok.appendChild(d); });
+  const tam = () => kok.classList.contains('tam');
+  // Gizli slaytta kurulan grafik sıfır boyutta kalır; slayt görününce canlandırma durdurulup kap ölçüsüne göre yeniden boyutlanır.
+  const grafik = el => el.querySelectorAll('canvas').forEach(c => { const ch = Chart.getChart(c); if (ch) { ch.stop(); ch.resize(); ch.update('none'); } });
+  function sigdir() {
+    if (!tam()) { sahne.style.fontSize = ''; return; }
+    const sl = slaytlar[A.s], cs = getComputedStyle(sahne), H = sahne.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    // dar ekranda (telefon) formül ve tablo kendi kutusunda yana kayar, yazıyı küçültmeye gerek yoktur; yalnız yüksekliğe bakılır
+    const dar = innerWidth <= 700;
+    const sigar = px => { sahne.style.fontSize = px + 'px'; return sl.offsetHeight <= H - 6 && (dar || [...sl.querySelectorAll('.eq, .formula, table')].every(e => e.scrollWidth <= e.clientWidth + 1)); };
+    // ölçüm sırasında kaydırma çubuğu çıkmasın: çubuk slaytı daraltıp bir satırı alta kaydırıyor, sığan boyut taşmış görünüyordu
+    sahne.style.overflow = 'hidden';
+    let lo = 12, hi = Math.min(innerHeight * 0.07, innerWidth * 0.036);
+    if (sigar(hi)) lo = hi; else for (let t = 0; t < 12; t++) { const m = (lo + hi) / 2; sigar(m) ? lo = m : hi = m; }
+    sigar(lo); sahne.style.overflow = '';
+    Chart.defaults.font.size = Math.max(12, Math.round(lo * 0.62));
+  }
+  // sayfa içinde slaytlar arası geçişte sayfa zıplamasın: sahne en uzun slayt kadar yer tutar
+  function olc() {
+    if (tam() || kok.classList.contains('hepsi')) { sahne.style.minHeight = ''; return; }
+    const cs = getComputedStyle(sahne); kok.classList.add('olcum');
+    const m = Math.max(...slaytlar.map(s => s.offsetHeight)); kok.classList.remove('olcum');
+    sahne.style.minHeight = Math.ceil(m + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
+  }
+  function ciz(yeniSlayt) {
+    const L = adimlar(A.s);
+    slaytlar.forEach((sl, i) => sl.classList.toggle('acik', i === A.s));
+    L.forEach((el, j) => el.classList.toggle('gorunur', j < A.a));
+    q('.sayac').textContent = `${A.s + 1} / ${n}`; q('.ad').innerHTML = slaytlar[A.s].querySelector('h4').innerHTML;
+    [...nok.children].forEach((d, i) => { d.classList.toggle('acik', i === A.s); d.classList.toggle('gecti', i < A.s); });
+    const ic = !!icKutu();   // kutunun kendi adımları varsa düğmeler kapatılmaz
+    q('.a-geri').disabled = !ic && A.s === 0 && A.a <= Math.min(1, L.length);
+    q('.a-ileri').disabled = (!ic || icSon) && A.s === n - 1 && A.a >= L.length;
+    q('.a-ileri').textContent = A.a < L.length || (ic && !icSon) ? 'İleri ›' : (A.s < n - 1 ? 'Sonraki slayt ›' : 'Son slayt');
+    if (yeniSlayt) { kok.classList.remove('acilis'); void kok.offsetWidth; kok.classList.add('acilis'); if (innerWidth <= 700 && typeof eqSigdir === 'function') eqSigdir(); sigdir(); grafik(slaytlar[A.s]); }   // telefonda yeni açılan slaytın uzun formülleri kutuya sığdırılır
+  }
+  function git(i, sondan) { icSon = false; A.s = Math.max(0, Math.min(n - 1, i)); const L = adimlar(A.s).length; A.a = sondan ? L : Math.min(1, L); ciz(true); }
+  // slayttaki kutunun kendi adımları varsa (Durbin h: ADIMLI) ok tuşu ve İleri düğmesi önce onları gezer
+  const icKutu = () => ADIMLI.find(x => slaytlar[A.s].contains(x.el));
+  let icSon = false;   // kutunun adımları bitti mi (son slayttaysa İleri kapanır)
+  const icAdim = d => { const ad = icKutu(); if (!ad) return false; const oldu = d > 0 ? ad.ileri() : ad.geri(); icSon = d > 0 && !oldu; ciz(false); if (oldu && tam()) setTimeout(sigdir, 60); return oldu; };
+  function ileri() { if (kok.classList.contains('hepsi')) return; if (A.a < adimlar(A.s).length) { A.a++; ciz(false); } else if (icAdim(1)) return; else if (A.s < n - 1) git(A.s + 1, false); }
+  function geri() { if (kok.classList.contains('hepsi')) return; if (icAdim(-1)) return; if (A.a > Math.min(1, adimlar(A.s).length)) { A.a--; ciz(false); } else if (A.s > 0) git(A.s - 1, true); }
+  function tamAc() {
+    if (tam()) return; if (typeof ODAK !== 'undefined' && ODAK.el) odakKapat(false);
+    kok.classList.remove('hepsi'); q('.a-hepsi').textContent = 'Tümünü göster'; sahne.style.minHeight = '';
+    kok.classList.add('tam'); document.body.style.overflow = 'hidden'; q('.a-tam').textContent = '✕ Çık'; ciz(true); kok.focus({ preventScroll: true });
+  }
+  function tamKapat(kaydir = true) {
+    if (!tam()) return;
+    kok.classList.remove('tam'); document.body.style.overflow = ''; sahne.style.fontSize = ''; q('.a-tam').textContent = '⛶ Slayt ekranı';
+    Chart.defaults.font.size = 12;
+    olc(); ciz(true); if (kaydir) kok.scrollIntoView({ block: 'nearest' });
+  }
+  q('.a-geri').onclick = geri; q('.a-ileri').onclick = ileri;
+  q('.a-tam').onclick = () => tam() ? tamKapat() : tamAc();
+  q('.a-hepsi').onclick = () => { const h = kok.classList.toggle('hepsi'); q('.a-hepsi').textContent = h ? 'Slayt slayt göster' : 'Tümünü göster'; q('.a-geri').disabled = q('.a-ileri').disabled = h; olc(); if (!h) ciz(true); else if (innerWidth <= 700 && typeof eqSigdir === 'function') eqSigdir(); grafik(kok); };
+  sahne.addEventListener('click', e => {
+    if (!tam()) return;
+    if (e.target.closest('a[href^="#"]')) { tamKapat(false); return; }
+    if (e.target.closest('button, a, input, select, textarea, label, summary, canvas, .widget')) return;
+    ileri();
+  });
+  const bolum = kok.closest('.section'), bas = bolum && bolum.querySelector('.section-header');
+  if (bolum) bolum.classList.add('akisli');
+  if (bas) bas.addEventListener('click', e => { if (!e.target.closest('a, button')) tamAc(); });
+  Object.assign(A, { ileri, geri, git, tamAc, tamKapat, tam, sigdir, olc });
+  AKISLAR.push(A); ciz(true); olc();
+}
+document.querySelectorAll('.akis').forEach(akisKur);
+document.addEventListener('keydown', e => {
+  if (typeof ODAK !== 'undefined' && ODAK.el) return;
+  const t = e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+  const A = AKISLAR.find(x => x.tam()) || AKISLAR.find(x => x.kok === document.activeElement || x.kok.contains(document.activeElement)); if (!A) return;
+  if (e.key === 'Escape' && A.tam()) { e.preventDefault(); A.tamKapat(); }
+  else if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && A.tam())) { e.preventDefault(); e.stopImmediatePropagation(); A.ileri(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); A.geri(); }
+}, true);
+// slayt ekranında kutu ya da düğme içeriği değiştirince (yorum metni, hesap sonucu) slayt yeniden sığdırılır; kaydırıcı sürüklenirken sığdırılmaz
+const akisYeniden = e => { const A = AKISLAR.find(x => x.tam() && x.kok.contains(e.target)); if (A) setTimeout(() => { if (A.tam()) A.sigdir(); }, 0); };
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('.akis .widget input:not([type=range])')) akisYeniden(e); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.akis .widget button')) akisYeniden(e); });
+document.addEventListener('toggle', e => { if (e.target.closest && e.target.closest('.akis details')) akisYeniden(e); }, true);   // Cevap açılınca
+let akisZaman = 0;
+addEventListener('resize', () => { clearTimeout(akisZaman); akisZaman = setTimeout(() => AKISLAR.forEach(A => A.tam() ? A.sigdir() : A.olc()), 120); });
+addEventListener('load', () => AKISLAR.forEach(A => A.olc()));
+
+// ---------- KISALTMALAR: MSE, MAD gibi kısaltmaların üzerine gelince Türkçe uzun adı görünür (hoca isteği 2026-12-03) ----------
+// Sayfadaki ve sonradan betikle yazılan (tablo, panel) bütün metinlerde kısaltma bir <abbr class="kisalt"> içine alınır.
+// Açıklama kutusu fareyle üzerine gelince ya da telefonda dokununca (odak) çıkar. Formüllerin (MathML) içine dokunulmaz.
+const KISALT = {
+  MSE: 'Hata kareleri ortalaması (Mean Squared Error)',
+  MAD: 'Ortalama mutlak sapma (Mean Absolute Deviation)',
+  MSD: 'Ortalama kare sapma (Mean Squared Deviation); Minitab MSE için bu adı kullanır',
+  MAPE: 'Ortalama mutlak yüzde hata (Mean Absolute Percentage Error)'
+};
+const KISALT_RE = /\b(MSE|MAD|MSD|MAPE)\b/;
+function kisaltSar(kok) {
+  if (!kok || (kok.nodeType === 1 && kok.closest('math, script, style, abbr, button, select, option, textarea, .akis-bar'))) return;
+  const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    KISALT_RE.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('math, script, style, abbr, button, select, option, textarea, .akis-bar')
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const L = []; while (w.nextNode()) L.push(w.currentNode);
+  L.forEach(n => {
+    const s = n.nodeValue, f = document.createDocumentFragment(), re = new RegExp(KISALT_RE.source, 'g'); let i = 0, m;
+    while ((m = re.exec(s))) {
+      f.append(s.slice(i, m.index));
+      const a = document.createElement('abbr'); a.className = 'kisalt'; a.tabIndex = 0; a.dataset.uzun = KISALT[m[1]]; a.textContent = m[1];
+      f.append(a); i = m.index + m[1].length;
+    }
+    f.append(s.slice(i)); n.replaceWith(f);
+  });
+}
+const kisaltGozcu = new MutationObserver(ms => {
+  kisaltGozcu.disconnect();
+  ms.forEach(m => m.addedNodes.forEach(n => kisaltSar(n.nodeType === 3 ? n.parentElement : n)));
+  kisaltGozle();
+});
+const kisaltGozle = () => kisaltGozcu.observe(document.getElementById('main'), { childList: true, subtree: true });
+kisaltSar(document.getElementById('main')); kisaltGozle();
+// Açıklama kutusu tek bir sabit konumlu öğedir: tablo ve kart kenarlarında kırpılmaz, ekranın dışına taşmaz.
+const kisaltKutu = document.createElement('div'); kisaltKutu.id = 'kisalt-ipucu'; document.body.appendChild(kisaltKutu);
+function kisaltGoster(a) {
+  kisaltKutu.textContent = a.dataset.uzun; kisaltKutu.classList.add('acik');
+  const r = a.getBoundingClientRect(), k = kisaltKutu.getBoundingClientRect();
+  const x = Math.min(Math.max(6, r.left + r.width / 2 - k.width / 2), innerWidth - k.width - 6);
+  const y = r.top - k.height - 8 >= 4 ? r.top - k.height - 8 : r.bottom + 8;
+  kisaltKutu.style.left = x + 'px'; kisaltKutu.style.top = y + 'px';
+}
+const kisaltGizle = () => kisaltKutu.classList.remove('acik');
+document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('abbr.kisalt'); if (a) kisaltGoster(a); });
+document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('abbr.kisalt')) kisaltGizle(); });
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('abbr.kisalt')) kisaltGoster(e.target); });
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('abbr.kisalt')) kisaltGizle(); });
+addEventListener('scroll', kisaltGizle, true);
 
 // ---------- sunum modu ----------
 // Her bölüm, ekran yüksekliğine göre ölçülüp birkaç slayda bölünür.

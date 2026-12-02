@@ -1282,38 +1282,40 @@
 <section class="section" id="s14">
   <div class="section-header"><span class="num">14</span>Kendini Dene</div>
   <div class="section-body">
-    <details class="kd"><summary>1. Eğilim düzeltmeli naive, 2008-2</summary><div class="kd-body">
-      <p>Y<sub>24</sub> = 650, Y<sub>25</sub> = 850, Y<sub>26</sub> = 600. Eğilim düzeltmeli naive modelle Ŷ<sub>26</sub> ve e<sub>26</sub> nedir?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Ŷ<sub>26</sub> = 850 + (850 − 650) = 1050; e<sub>26</sub> = 600 − 1050 = −450. Mevsimsel sıçrama (1. çeyrek) eğilim sanıldı ve ileri taşındı.</div></details>
-    </div></details>
-    <details class="kd"><summary>2. Mevsimsel + eğilim, 2008-2</summary><div class="kd-body">
-      <p>Y<sub>21</sub> = 750, Y<sub>22</sub> = 500, Y<sub>25</sub> = 850. <span class="eq">Ŷ<sub>t+1</sub> = Y<sub>t−3</sub> + (Y<sub>t</sub> − Y<sub>t−4</sub>)/4</span> ile Ŷ<sub>26</sub> kaç çıkar?</p>
-      <details class="cevap"><summary>Cevap</summary><div>t = 25: Ŷ<sub>26</sub> = Y<sub>22</sub> + (Y<sub>25</sub> − Y<sub>21</sub>)/4 = 500 + (850 − 750)/4 = 525; e<sub>26</sub> = 600 − 525 = 75. Dört farkın toplamı teleskopik olarak Y<sub>t</sub> − Y<sub>t−4</sub>'e iner. 4. bölümde modeli seçip kontrol edin.</div></details>
-    </div></details>
-    <details class="kd"><summary>3. Basit ortalamayı güncelleyin</summary><div class="kd-body">
-      <p>Yakıt verisinde Ŷ<sub>30</sub> = 281,93 ve Y<sub>30</sub> = 285. Bütün toplamı yeniden almadan Ŷ<sub>31</sub>'i bulun.</p>
-      <details class="cevap"><summary>Cevap</summary><div>Ŷ<sub>31</sub> = (29 × 281,93 + 285) / 30 = 282,03. Toplamla kontrol: 8461 / 30 = 282,03.</div></details>
-    </div></details>
-    <details class="kd"><summary>4. Üç haftalık hareketli ortalama</summary><div class="kd-body">
-      <p>Yakıt verisinde 26-28. haftalar 245, 271, 282; Y<sub>29</sub> = 302. k = 3 ile Ŷ<sub>29</sub> ve e<sub>29</sub> nedir?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Ŷ<sub>29</sub> = (245 + 271 + 282)/3 = 266; e<sub>29</sub> = 302 − 266 = 36. 6. bölümde k = 3 seçerek kontrol edin.</div></details>
-    </div></details>
-    <details class="kd"><summary>5. Üstel düzeltmede bir adım</summary><div class="kd-body">
-      <p>α = 0,6, Ŷ<sub>3</sub> = 410 ve Y<sub>3</sub> = 250. Ŷ<sub>4</sub> nedir? α = 0,1 olsaydı öngörü daha mı az değişirdi?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Ŷ<sub>4</sub> = 410 + 0,6 (250 − 410) = 314. α = 0,1 ile son hatanın yalnız onda biri eklenir; öngörü daha az değişir, rassal dalgalanmaya daha az tepki verir.</div></details>
-    </div></details>
-    <details class="kd"><summary>6. Holt ile iki dönem ileri</summary><div class="kd-body">
-      <p>L<sub>24</sub> = 564,2 ve T<sub>24</sub> = 13,5. 2007-4 bilgisiyle 2008-2 (p = 2) için öngörü nedir?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Ŷ<sub>26</sub> = 564,2 + 2 × 13,5 = 591,2. Gerçekleşen 600; hata 8,8.</div></details>
-    </div></details>
-    <details class="kd"><summary>7. Neden hep düşük?</summary><div class="kd-body">
-      <p>Basit üstel düzeltme 2008-1 için α = 0,1 ile 469,1, α = 0,6 ile 576,0 öngörüyor; gerçekleşen 850. α ne olursa olsun öngörü neden düşük kalır?</p>
-      <details class="cevap"><summary>Cevap</summary><div>Her öngörü son gözlem ile bir önceki öngörünün ağırlıklı ortalamasıdır; bu yüzden o güne kadar gözlenen en büyük değeri aşamaz. Eğilimli ve mevsimsel bir tepeyi yakalayamaz; eğilim için Holt, mevsimsellik için mevsimsel modeller gerekir.</div></details>
-    </div></details>
-    <details class="kd"><summary>8. Çift hareketli ortalamada k = 3</summary><div class="kd-body">
-      <p>b<sub>t</sub> = 2(M<sub>t</sub> − M′<sub>t</sub>)/(k − 1) formülünde k = 3 için b<sub>t</sub> neye eşittir? Bu farkın eğimi neden ölçtüğünü açıklayın.</p>
-      <details class="cevap"><summary>Cevap</summary><div>k = 3 için 2/(k − 1) = 1, yani b<sub>t</sub> = M<sub>t</sub> − M′<sub>t</sub>. Doğrusal eğilimde M<sub>t</sub> gerçek düzeyin (k − 1)/2 = 1 dönem gerisindedir, M′<sub>t</sub> de M<sub>t</sub>'nin bir dönem gerisinde; aradaki fark bir dönemlik artışa, yani eğime eşittir.</div></details>
-    </div></details>
+    <div class="akis" id="akis-s14">
+      <div class="akis-slayt"><h4>Eğilim düzeltmeli naive, 2008-2</h4>
+        <p class="asama">Y<sub>24</sub> = 650, Y<sub>25</sub> = 850, Y<sub>26</sub> = 600. Eğilim düzeltmeli naive modelle Ŷ<sub>26</sub> ve e<sub>26</sub> nedir?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Ŷ<sub>26</sub> = 850 + (850 − 650) = 1050; e<sub>26</sub> = 600 − 1050 = −450. Mevsimsel sıçrama (1. çeyrek) eğilim sanıldı ve ileri taşındı.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Mevsimsel + eğilim, 2008-2</h4>
+        <p class="asama">Y<sub>21</sub> = 750, Y<sub>22</sub> = 500, Y<sub>25</sub> = 850. <span class="eq">Ŷ<sub>t+1</sub> = Y<sub>t−3</sub> + (Y<sub>t</sub> − Y<sub>t−4</sub>)/4</span> ile Ŷ<sub>26</sub> kaç çıkar?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>t = 25: Ŷ<sub>26</sub> = Y<sub>22</sub> + (Y<sub>25</sub> − Y<sub>21</sub>)/4 = 500 + (850 − 750)/4 = 525; e<sub>26</sub> = 600 − 525 = 75. Dört farkın toplamı teleskopik olarak Y<sub>t</sub> − Y<sub>t−4</sub>'e iner. 4. bölümde modeli seçip kontrol edin.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Basit ortalamayı güncelleyin</h4>
+        <p class="asama">Yakıt verisinde Ŷ<sub>30</sub> = 281,93 ve Y<sub>30</sub> = 285. Bütün toplamı yeniden almadan Ŷ<sub>31</sub>'i bulun.</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Ŷ<sub>31</sub> = (29 × 281,93 + 285) / 30 = 282,03. Toplamla kontrol: 8461 / 30 = 282,03.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Üç haftalık hareketli ortalama</h4>
+        <p class="asama">Yakıt verisinde 26-28. haftalar 245, 271, 282; Y<sub>29</sub> = 302. k = 3 ile Ŷ<sub>29</sub> ve e<sub>29</sub> nedir?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Ŷ<sub>29</sub> = (245 + 271 + 282)/3 = 266; e<sub>29</sub> = 302 − 266 = 36. 6. bölümde k = 3 seçerek kontrol edin.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Üstel düzeltmede bir adım</h4>
+        <p class="asama">α = 0,6, Ŷ<sub>3</sub> = 410 ve Y<sub>3</sub> = 250. Ŷ<sub>4</sub> nedir? α = 0,1 olsaydı öngörü daha mı az değişirdi?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Ŷ<sub>4</sub> = 410 + 0,6 (250 − 410) = 314. α = 0,1 ile son hatanın yalnız onda biri eklenir; öngörü daha az değişir, rassal dalgalanmaya daha az tepki verir.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Holt ile iki dönem ileri</h4>
+        <p class="asama">L<sub>24</sub> = 564,2 ve T<sub>24</sub> = 13,5. 2007-4 bilgisiyle 2008-2 (p = 2) için öngörü nedir?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Ŷ<sub>26</sub> = 564,2 + 2 × 13,5 = 591,2. Gerçekleşen 600; hata 8,8.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Neden hep düşük?</h4>
+        <p class="asama">Basit üstel düzeltme 2008-1 için α = 0,1 ile 469,1, α = 0,6 ile 576,0 öngörüyor; gerçekleşen 850. α ne olursa olsun öngörü neden düşük kalır?</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>Her öngörü son gözlem ile bir önceki öngörünün ağırlıklı ortalamasıdır; bu yüzden o güne kadar gözlenen en büyük değeri aşamaz. Eğilimli ve mevsimsel bir tepeyi yakalayamaz; eğilim için Holt, mevsimsellik için mevsimsel modeller gerekir.</div></details>
+      </div>
+      <div class="akis-slayt"><h4>Çift hareketli ortalamada k = 3</h4>
+        <p class="asama">b<sub>t</sub> = 2(M<sub>t</sub> − M′<sub>t</sub>)/(k − 1) formülünde k = 3 için b<sub>t</sub> neye eşittir? Bu farkın eğimi neden ölçtüğünü açıklayın.</p>
+        <details class="asama cevap" open><summary>Cevap</summary><div>k = 3 için 2/(k − 1) = 1, yani b<sub>t</sub> = M<sub>t</sub> − M′<sub>t</sub>. Doğrusal eğilimde M<sub>t</sub> gerçek düzeyin (k − 1)/2 = 1 dönem gerisindedir, M′<sub>t</sub> de M<sub>t</sub>'nin bir dönem gerisinde; aradaki fark bir dönemlik artışa, yani eğime eşittir.</div></details>
+      </div>
+    </div>
   </div>
 </section>
 
